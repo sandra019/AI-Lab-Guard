@@ -1,0 +1,480 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Student home</title>#}
+{#</head>#}
+{#<body>#}
+{#<h1>Home</h1>#}
+{#<a href="">View assigned subjects</a>#}
+{#<a href="">View assigned labs</a>#}
+{#<a href="">View system info</a>#}
+{#<a href="">Send complaints</a>#}
+{#<a href="">Send feedbacks</a>#}
+{#</body>#}
+{#</html>#}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Student Home | AI LAB GUARD</title>#}
+{#    <script src="https://cdn.tailwindcss.com"></script>#}
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">#}
+{#    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">#}
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>#}
+{##}
+{#    <style>#}
+{#        body {#}
+{#            font-family: 'Plus Jakarta Sans', sans-serif;#}
+{#            background-color: #0f172a;#}
+{#            color: #f1f5f9;#}
+{#            min-height: 100vh;#}
+{#            background-image: radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);#}
+{#        }#}
+{##}
+{#        .nav-card {#}
+{#            background: rgba(30, 41, 59, 0.6);#}
+{#            backdrop-filter: blur(12px);#}
+{#            border: 1px solid rgba(255, 255, 255, 0.05);#}
+{#            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);#}
+{#        }#}
+{##}
+{#        .nav-card:hover {#}
+{#            transform: translateY(-5px);#}
+{#            border-color: rgba(16, 185, 129, 0.3);#}
+{#            background: rgba(30, 41, 59, 0.8);#}
+{#        }#}
+{##}
+{#        .profile-dropdown {#}
+{#            display: none;#}
+{#            background: rgba(30, 41, 59, 0.95);#}
+{#            backdrop-filter: blur(20px);#}
+{#            border: 1px solid rgba(255, 255, 255, 0.1);#}
+{#            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);#}
+{#            z-index: 100;#}
+{#        }#}
+{##}
+{#        .profile-dropdown.active {#}
+{#            display: block;#}
+{#            animation: fadeInDown 0.3s ease-out;#}
+{#        }#}
+{##}
+{#        .dropdown-item {#}
+{#            transition: all 0.2s ease;#}
+{#            color: #94a3b8;#}
+{#        }#}
+{##}
+{#        .dropdown-item:hover {#}
+{#            background: rgba(16, 185, 129, 0.1);#}
+{#            color: #10b981;#}
+{#        }#}
+{##}
+{#        .emerald-glow {#}
+{#            color: #10b981;#}
+{#            text-shadow: 0 0 15px rgba(16, 185, 129, 0.2);#}
+{#        }#}
+{#    </style>#}
+{#</head>#}
+{#<body class="p-6 md:p-12">#}
+{##}
+{#    <div class="max-w-6xl mx-auto">#}
+{#        <nav class="flex justify-between items-center mb-16 animate__animated animate__fadeInDown">#}
+{#            <div class="flex items-center gap-3">#}
+{#                <div class="h-10 w-10 rounded-xl bg-emerald-500 flex items-center justify-center">#}
+{#                    <i class="fas fa-bolt text-slate-900"></i>#}
+{#                </div>#}
+{#                <h1 class="text-xl font-bold tracking-tight">AI<span class="text-emerald-500">LAB GUARD</span></h1>#}
+{#            </div>#}
+{##}
+{#            <div class="relative">#}
+{#                <button onclick="toggleDropdown()" class="flex items-center gap-3 p-1.5 pr-4 rounded-full bg-slate-800/50 border border-slate-700 hover:border-emerald-500/50 transition-all group">#}
+{#                    <div class="h-8 w-8 rounded-full bg-emerald-500 flex items-center justify-center text-slate-900 font-bold text-xs">S</div>#}
+{#                    <span class="text-xs font-bold text-slate-300 group-hover:text-emerald-500 transition-colors">Account</span>#}
+{#                    <i class="fas fa-chevron-down text-[10px] text-slate-500"></i>#}
+{#                </button>#}
+{##}
+{#                <div id="userMenu" class="profile-dropdown absolute right-0 mt-3 w-56 rounded-2xl py-2 overflow-hidden">#}
+{#                    <a href="/myapp/student_view_profile" class="dropdown-item flex items-center gap-3 px-4 py-3 text-xs font-semibold">#}
+{#                        <i class="fas fa-user-circle text-sm"></i> View Profile#}
+{#                    </a>#}
+{#                    <a href="/myapp/student_change_password" class="dropdown-item flex items-center gap-3 px-4 py-3 text-xs font-semibold">#}
+{#                        <i class="fas fa-shield-alt text-sm"></i> Change Password#}
+{#                    </a>#}
+{#                    <div class="border-t border-slate-700/50 mt-1">#}
+{#                        <a href="/myapp/logout/" class="dropdown-item flex items-center gap-3 px-4 py-3 text-xs font-bold text-red-400 hover:text-red-400">#}
+{#                            <i class="fas fa-power-off text-sm"></i> Logout#}
+{#                        </a>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </nav>#}
+{##}
+{#        <div class="mb-12">#}
+{#            <h2 class="text-4xl font-extrabold mb-2">Welcome to your <span class="emerald-glow">Terminal.</span></h2>#}
+{#            <p class="text-slate-500 text-sm font-medium uppercase tracking-[0.2em]">Student Control Center // AI LAB GUARD</p>#}
+{#        </div>#}
+{##}
+{#        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">#}
+{##}
+{#            <a href="/myapp/student_view_assigned_subject" class="nav-card p-8 rounded-[2rem] group">#}
+{#                <i class="fas fa-book-open text-2xl text-emerald-500 mb-6 block"></i>#}
+{#                <h3 class="font-bold text-lg mb-2">Subjects</h3>#}
+{#                <p class="text-slate-500 text-xs">Subjects and tutor details.</p>#}
+{#            </a>#}
+{##}
+{#            <a href="/myapp/student_view_assigned_lab" class="nav-card p-8 rounded-[2rem] group">#}
+{#                <i class="fas fa-flask text-2xl text-blue-400 mb-6 block"></i>#}
+{#                <h3 class="font-bold text-lg mb-2">Assigned Labs</h3>#}
+{#                <p class="text-slate-500 text-xs">Workstation allocation and timings.</p>#}
+{#            </a>#}
+{##}
+{#            <a href="/myapp/student_view_lab_schedules" class="nav-card p-8 rounded-[2rem] group">#}
+{#    <div class="flex justify-between items-start mb-6">#}
+{#        <i class="fas fa-calendar-alt text-2xl text-cyan-400 block"></i>#}
+{#        <span class="text-[10px] bg-cyan-400/10 text-cyan-400 px-2 py-1 rounded-md font-bold uppercase tracking-wider">Timetable</span>#}
+{#    </div>#}
+{#    <h3 class="font-bold text-lg mb-2">Lab Schedules</h3>#}
+{#    <p class="text-slate-500 text-xs">View weekly time slots and upcoming sessions.</p>#}
+{#</a>#}
+{##}
+{#            <a href="/myapp/student_view_system_info" class="nav-card p-8 rounded-[2rem] group">#}
+{#                <i class="fas fa-desktop text-2xl text-purple-400 mb-6 block"></i>#}
+{#                <h3 class="font-bold text-lg mb-2">System Info</h3>#}
+{#                <p class="text-slate-500 text-xs">Hardware/Software specs for this PC.</p>#}
+{#            </a>#}
+{##}
+{#            <a href="/myapp/student_send_complaints_get" class="nav-card p-8 rounded-[2rem] group">#}
+{#                <i class="fas fa-exclamation-triangle text-2xl text-red-400 mb-6 block"></i>#}
+{#                <h3 class="font-bold text-lg mb-2">Report Issue</h3>#}
+{#                <p class="text-slate-500 text-xs">Submit a complaint regarding a tutor.</p>#}
+{#            </a>#}
+{##}
+{#            <a href="/myapp/student_view_replies" class="nav-card p-8 rounded-[2rem]">#}
+{#                <i class="fas fa-reply-all text-2xl text-emerald-400 mb-6 block"></i>#}
+{#                <h3 class="font-bold text-lg mb-2">View Replies</h3>#}
+{#                <p class="text-slate-500 text-xs">Check responses and resolutions for your reports.</p>#}
+{#            </a>#}
+{##}
+{#            <a href="/myapp/student_send_feedbacks_get" class="nav-card p-8 rounded-[2rem] group">#}
+{#                <i class="fas fa-comment-dots text-2xl text-amber-400 mb-6 block"></i>#}
+{#                <h3 class="font-bold text-lg mb-2">Send Feedbacks</h3>#}
+{#                <p class="text-slate-500 text-xs">Rate your tutor experience.</p>#}
+{#            </a>#}
+{##}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <script>#}
+{#        function toggleDropdown() {#}
+{#            const menu = document.getElementById('userMenu');#}
+{#            menu.classList.toggle('active');#}
+{#        }#}
+{##}
+{#        window.onclick = function(event) {#}
+{#            if (!event.target.closest('.relative')) {#}
+{#                const dropdowns = document.getElementsByClassName("profile-dropdown");#}
+{#                for (let i = 0; i < dropdowns.length; i++) {#}
+{#                    dropdowns[i].classList.remove('active');#}
+{#                }#}
+{#            }#}
+{#        }#}
+{#    </script>#}
+{#</body>#}
+{#</html>#}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Terminal | AI LAB GUARD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #060b18;
+            color: #f1f5f9;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 40%);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .nav-card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-card:hover {
+            transform: scale(1.02);
+            border-color: rgba(16, 185, 129, 0.3);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .status-dot {
+            height: 8px; width: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            background-color: #10b981;
+            box-shadow: 0 0 10px #10b981;
+        }
+
+        .profile-dropdown {
+            display: none;
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 100;
+        }
+
+        .profile-dropdown.active { display: block; animation: fadeInDown 0.2s ease-out; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <nav class="flex justify-between items-center mb-10 animate__animated animate__fadeInDown relative z-50">
+    <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+            <i class="fas fa-terminal text-slate-900"></i>
+        </div>
+        <div>
+            <h1 class="text-lg font-bold tracking-tight leading-none">AI<span class="text-emerald-500 text-xl">LAB</span>GUARD</h1>
+            <span class="text-[10px] text-slate-500 font-bold tracking-widest uppercase">Student Session</span>
+        </div>
+    </div>
+
+    <div class="relative" x-data="{ open: false }">
+        <button onclick="toggleDropdown()" class="flex items-center gap-3 p-1.5 pr-4 rounded-full bg-slate-800/40 border border-slate-700 hover:border-emerald-500/50 transition-all group">
+            <div class="h-8 w-8 rounded-full bg-emerald-500 flex items-center justify-center text-slate-900 font-bold">
+                {{ user_initial|default:"S" }}
+            </div>
+            <span class="text-xs font-bold text-slate-300 group-hover:text-emerald-500 transition-colors">Account</span>
+            <i class="fas fa-chevron-down text-[10px] text-slate-500"></i>
+        </button>
+
+        <div id="userMenu" class="profile-dropdown absolute right-0 mt-3 w-56 rounded-2xl py-2 shadow-2xl z-[100] bg-[#1e293b]">
+            <a href="/myapp/student_view_profile" class="dropdown-item flex items-center gap-3 px-4 py-3 text-xs font-semibold">
+                <i class="fas fa-user-circle text-sm"></i> View Profile
+            </a>
+            <a href="/myapp/student_change_password" class="dropdown-item flex items-center gap-3 px-4 py-3 text-xs font-semibold">
+                <i class="fas fa-shield-alt text-sm"></i> Change Password
+            </a>
+            <div class="border-t border-slate-700/50 mt-1">
+                <a href="/myapp/logout/" class="dropdown-item flex items-center gap-3 px-4 py-3 text-xs font-bold text-red-400">
+                    <i class="fas fa-power-off text-sm"></i> Logout Session
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script>
+    function toggleDropdown() {
+        const menu = document.getElementById('userMenu');
+        menu.classList.toggle('active');
+    }
+
+    // Close when clicking outside
+    window.onclick = function(event) {
+        if (!event.target.closest('.relative')) {
+            document.getElementById('userMenu').classList.remove('active');
+        }
+    }
+</script>
+
+        {% if messages %}
+            <div class="mb-6 space-y-2">
+                {% for message in messages %}
+                    <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold animate__animated animate__shakeX flex items-center gap-3">
+                        <i class="fas fa-info-circle"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+            <div class="lg:col-span-2">
+                <h2 class="text-4xl font-extrabold mb-2 tracking-tight">Accessing <span class="text-emerald-500">Terminal...</span></h2>
+                <div class="flex items-center gap-4 text-slate-400 text-sm">
+                    <span class="flex items-center gap-2"><span class="status-dot"></span> System Online</span>
+
+                </div>
+            </div>
+
+            <div class="glass-card p-4 rounded-2xl flex items-center justify-between border-emerald-500/20 bg-emerald-500/5">
+    <div>
+        <p class="text-[10px] font-bold text-emerald-500 uppercase tracking-widest">Current Station</p>
+
+        {% if allocation %}
+            <p class="text-sm font-bold text-slate-200">
+                {{ allocation.LAB.name }}<br>
+                {{ allocation.SYSTEM.name }}
+            </p>
+        {% else %}
+            <p class="text-xs font-bold text-slate-500 italic">No Active Allocation</p>
+        {% endif %}
+    </div>
+    <i class="fas fa-network-wired text-emerald-500/50 text-2xl"></i>
+</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+
+            <a href="/myapp/student_view_assigned_subject" class="nav-card p-6 rounded-3xl group">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-4 group-hover:bg-emerald-500 transition-all">
+                    <i class="fas fa-book-open text-emerald-500 group-hover:text-slate-900"></i>
+                </div>
+                <h3 class="font-bold text-sm">Subjects</h3>
+                <p class="text-slate-500 text-[11px] mt-1">Curriculum & Tutors</p>
+            </a>
+
+            <a href="/myapp/student_view_assigned_lab" class="nav-card p-6 rounded-3xl group">
+                <div class="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-4 group-hover:bg-blue-500 transition-all">
+                    <i class="fas fa-laptop-code text-blue-400 group-hover:text-slate-900"></i>
+                </div>
+                <h3 class="font-bold text-sm">Active Lab</h3>
+                <p class="text-slate-500 text-[11px] mt-1">Allocated Labs</p>
+            </a>
+
+            <a href="/myapp/student_view_lab_schedules" class="nav-card p-6 rounded-3xl group">
+                <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center mb-4 group-hover:bg-cyan-500 transition-all">
+                    <i class="fas fa-calendar-alt text-cyan-400 group-hover:text-slate-900"></i>
+                </div>
+                <h3 class="font-bold text-sm">Timetable</h3>
+                <p class="text-slate-500 text-[11px] mt-1">Weekly Slots</p>
+            </a>
+
+            <a href="/myapp/student_view_system_info" class="nav-card p-6 rounded-3xl group">
+                <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-4 group-hover:bg-purple-500 transition-all">
+                    <i class="fas fa-microchip text-purple-400 group-hover:text-slate-900"></i>
+                </div>
+                <h3 class="font-bold text-sm">System Info</h3>
+                <p class="text-slate-500 text-[11px] mt-1">Node Hardware Info</p>
+            </a>
+            <a href="/myapp/student_view_attendance_history" class="nav-card p-6 rounded-3xl group">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center mb-4 group-hover:bg-amber-500 transition-all">
+                    <i class="fas fa-clipboard-user text-amber-400 group-hover:text-slate-900"></i>
+                </div>
+                <h3 class="font-bold text-sm">My Attendance</h3>
+                <p class="text-slate-500 text-[11px] mt-1">Personal Presence Logs</p>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <div class="lg:col-span-2 glass-card p-8 rounded-[2.5rem] relative overflow-hidden">
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold mb-6">Support & Communications</h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <a href="/myapp/student_send_complaints_get" class="p-4 rounded-2xl bg-slate-800/50 border border-slate-700 hover:border-red-500/50 transition-all">
+                            <i class="fas fa-bug text-red-400 mb-3"></i>
+                            <p class="text-xs font-bold">Report Issue</p>
+                        </a>
+                        <a href="/myapp/student_view_replies" class="p-4 rounded-2xl bg-slate-800/50 border border-slate-700 hover:border-emerald-500/50 transition-all">
+                            <i class="fas fa-inbox text-emerald-400 mb-3"></i>
+                            <p class="text-xs font-bold">View Inbox</p>
+                        </a>
+                        <a href="/myapp/student_send_feedbacks_get" class="p-4 rounded-2xl bg-slate-800/50 border border-slate-700 hover:border-amber-500/50 transition-all">
+                            <i class="fas fa-star text-amber-400 mb-3"></i>
+                            <p class="text-xs font-bold">Feedbacks</p>
+                        </a>
+                    </div>
+                </div>
+                <i class="fas fa-shield-alt absolute -bottom-10 -right-10 text-[12rem] text-white/5 rotate-12"></i>
+            </div>
+
+            <div class="glass-card p-8 rounded-[2.5rem] border-blue-500/20">
+                <h3 class="text-sm font-bold uppercase tracking-widest text-slate-500 mb-4">Security Tip</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Always log out of your session before leaving the workstation. Your attendance is tracked via this terminal IP.
+                </p>
+                <div class="mt-6 pt-6 border-t border-slate-800">
+                    <p class="text-[10px] text-slate-600 font-mono italic">AI_LAB_VERSION_2.0.4</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="fixed bottom-8 right-8 z-[60] animate__animated animate__fadeInUp">
+    <a href="/myapp/student_send_help_get"
+       class="w-16 h-16 rounded-2xl bg-emerald-500 text-slate-900 shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.6)] transition-all hover:-translate-y-2 flex items-center justify-center group no-underline">
+        <div class="absolute -top-1 -right-1 flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+        </div>
+        <i class="fas fa-headset text-2xl group-hover:scale-110 transition-transform"></i>
+
+        <span class="absolute right-20 bg-slate-800 text-white text-[10px] font-bold px-3 py-2 rounded-lg border border-slate-700 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none uppercase tracking-widest">
+            System Support
+        </span>
+    </a>
+</div>
+
+{#    <script>#}
+{#        function toggleDropdown() {#}
+{#            document.getElementById('userMenu').classList.toggle('active');#}
+{#        }#}
+{##}
+{#        window.onclick = function(event) {#}
+{#            if (!event.target.closest('.relative')) {#}
+{#                document.getElementById('userMenu').classList.remove('active');#}
+{#            }#}
+{#        }#}
+{#    </script>#}
+
+<script>
+    // Django context-il ninnu session end time edukkunnu (e.g., "14:30")
+    const sessionEndTime = "{{ allocation.SCHEDULE.to_hour|date:'H:i' }}";
+    let warningShown = false; // Warning alert oru thavana mathram kanikkan
+
+    function sessionMonitor() {
+        if (!sessionEndTime || sessionEndTime === "") return;
+
+        const now = new Date();
+        const currentTotalMinutes = (now.getHours() * 60) + now.getMinutes();
+
+        // End time HH:MM format-il ninnu minutes-ilekku maattunnu
+        const [endHours, endMinutes] = sessionEndTime.split(':').map(Number);
+        const endTotalMinutes = (endHours * 60) + endMinutes;
+
+        const minutesLeft = endTotalMinutes - currentTotalMinutes;
+
+        console.log("Minutes remaining:", minutesLeft);
+
+        // 1. 5 Minute Warning (5 minute baaki ullappol alert kanikkunnu)
+        if (minutesLeft === 5 && !warningShown) {
+            warningShown = true;
+            alert("Warning: Your lab session will end in 5 minutes. Please save your work!");
+        }
+
+        // 2. Final Logout (Time aayal automatic logout)
+        if (minutesLeft <= 0) {
+            alert("Your lab session has expired. Logging out now...");
+            window.location.href = "/myapp/logout/";
+        }
+    }
+
+    // Oro 30 second-ilum check cheyyunnu
+    setInterval(sessionMonitor, 30000);
+
+    // Page load aakumbol udane check cheyyunnu
+    sessionMonitor();
+</script>
+</body>
+</html>

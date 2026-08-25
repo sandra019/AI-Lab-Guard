@@ -1,0 +1,389 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Lab Assistant Terminal | AI Lab Guard</title>#}
+{#    <script src="https://cdn.tailwindcss.com"></script>#}
+{#    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>#}
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">#}
+{#    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">#}
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>#}
+{##}
+{#    <style>#}
+{#        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #061626; color: #f8fafc; }#}
+{#        .sidebar-item { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 12px; margin: 4px 12px; }#}
+{#        .sidebar-item:hover { background: rgba(16, 185, 129, 0.1); color: #10b981; transform: translateX(5px); }#}
+{##}
+{#        .glass-card { background: rgba(11, 34, 56, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(16, 185, 129, 0.1); }#}
+{#        .gradient-text { background: linear-gradient(90deg, #10b981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }#}
+{#        ::-webkit-scrollbar { width: 5px; }#}
+{#        ::-webkit-scrollbar-thumb { background: #112240; border-radius: 10px; }#}
+{#        .action-card { border-left: 4px solid #10b981; background: rgba(16, 185, 129, 0.05); }#}
+{##}
+{#        /* Dropdown custom styles */#}
+{#        .dropdown-item { transition: all 0.2s; border-radius: 8px; color: #94a3b8; }#}
+{#        .dropdown-item:hover { background: rgba(16, 185, 129, 0.1); color: #10b981; }#}
+{#        .dropdown-logout:hover { background: rgba(239, 68, 68, 0.1); color: #ef4444; }#}
+{##}
+{#        /* Profile Image Specific Styling */#}
+{#        .profile-img-container { overflow: hidden; border: 2px solid rgba(16, 185, 129, 0.3); }#}
+{#        .profile-img-container img { width: 100%; height: 100%; object-fit: cover; }#}
+{#    </style>#}
+{#</head>#}
+{#<body class="flex h-screen overflow-hidden">#}
+{##}
+{#    <aside class="w-72 bg-[#0a192f] border-r border-emerald-900/30 flex flex-col animate__animated animate__fadeInLeft">#}
+{#        <div class="p-8 text-2xl font-bold tracking-tight">#}
+{#            <span class="gradient-text"><i class="fas fa-microchip mr-2"></i>LAB ASSISTANT</span>#}
+{#        </div>#}
+{##}
+{#        <div class="flex-1 overflow-y-auto pt-4">#}
+{#            <div class="px-6 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Lab Registry</div>#}
+{#            <nav class="space-y-1">#}
+{#                <a href="/myapp/labassist_view_alloc_labs" class="sidebar-item flex items-center p-3 text-sm">#}
+{#                    <i class="fas fa-door-open w-6 text-emerald-500"></i> View Allocated Labs#}
+{#                </a>#}
+{#                <a href="/myapp/labassist_view_stu_list" class="sidebar-item flex items-center p-3 text-sm">#}
+{#                    <i class="fas fa-users w-6 text-emerald-500"></i> View Students#}
+{#                </a>#}
+{#                <a href="/myapp/labassist_view_system" class="sidebar-item flex items-center p-3 text-sm">#}
+{#                    <i class="fas fa-desktop w-6 text-emerald-500"></i> View Systems#}
+{#                </a>#}
+{#                <a href="/myapp/labassist_view_scheduled_lab" class="sidebar-item flex items-center p-3 text-sm">#}
+{#                    <i class="fas fa-calendar-alt w-6 text-emerald-500"></i> View Scheduled Labs#}
+{#                </a>#}
+{#            </nav>#}
+{##}
+{#            <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Hardware Control</div>#}
+{#            <nav class="space-y-1">#}
+{#                <a href="/myapp/labassist_add_system_get" class="sidebar-item flex items-center p-3 text-sm border border-emerald-500/20">#}
+{#                    <i class="fas fa-plus-circle w-6"></i> Add System#}
+{#                </a>#}
+{#                <a href="/myapp/labassist_alloc_systtostu_get" class="sidebar-item flex items-center p-3 text-sm bg-emerald-600 text-white hover:bg-emerald-500">#}
+{#                    <i class="fas fa-network-wired w-6"></i> Allocate System#}
+{#                </a>#}
+{#            </nav>#}
+{#        </div>#}
+{##}
+{#        <div class="p-6 border-t border-emerald-900/20 bg-[#081221]">#}
+{#            <div class="font-mono text-[10px] text-slate-600">#}
+{#                STATION: LAB_ASSIST_01#}
+{#            </div>#}
+{#        </div>#}
+{#    </aside>#}
+{##}
+{#    <main class="flex-1 flex flex-col bg-[#061626] overflow-y-auto">#}
+{#        <header class="h-20 glass-card flex items-center justify-between px-10 z-10 sticky top-0 border-b border-emerald-900/30">#}
+{#            <div>#}
+{#                <h2 class="text-xl font-semibold text-emerald-50">Lab Assistant Dashboard</h2>#}
+{#                <p class="text-[10px] text-emerald-500 uppercase font-mono tracking-tighter">Hardware & Student Assignment</p>#}
+{#            </div>#}
+{##}
+{#            <div x-data="{ open: false }" class="relative">#}
+{#                <button @click="open = !open" @click.away="open = false" class="flex items-center gap-4 group focus:outline-none">#}
+{#                    <div class="text-right hidden md:block">#}
+{#                        <p class="text-xs text-slate-500 transition-colors group-hover:text-emerald-400">Staff Access</p>#}
+{#                        <p class="text-sm font-bold flex items-center gap-2">Lab Assistant <i class="fas fa-chevron-down text-[10px] transition-transform" :class="open ? 'rotate-180' : ''"></i></p>#}
+{#                    </div>#}
+{#                    <div class="h-12 w-12 rounded-xl bg-emerald-900/20 profile-img-container shadow-lg shadow-emerald-900/20 transition-transform hover:scale-105 cursor-pointer">#}
+{#                        <img src="{{ user_photo_url }}" alt="Profile" onerror="this.src='https://ui-avatars.com/api/?name=Lab+Assistant&background=065f46&color=fff'">#}
+{#                    </div>#}
+{#                </button>#}
+{##}
+{#                <div x-show="open"#}
+{#                     x-transition:enter="transition ease-out duration-200"#}
+{#                     x-transition:enter-start="opacity-0 scale-95 translate-y-[-10px]"#}
+{#                     x-transition:enter-end="opacity-100 scale-100 translate-y-0"#}
+{#                     x-transition:leave="transition ease-in duration-75"#}
+{#                     x-transition:leave-start="opacity-100 scale-100 translate-y-0"#}
+{#                     x-transition:leave-end="opacity-0 scale-95 translate-y-[-10px]"#}
+{#                     class="absolute right-0 mt-3 w-60 glass-card rounded-2xl shadow-2xl border border-emerald-500/20 overflow-hidden z-50">#}
+{#                    <div class="p-2 space-y-1">#}
+{#                        <a href="/myapp/labassist_view_profile" class="dropdown-item flex items-center gap-3 p-3 text-sm">#}
+{#                            <i class="fas fa-id-badge w-5 text-emerald-500"></i> View Profile#}
+{#                        </a>#}
+{#                        <a href="/myapp/labassist_change_password" class="dropdown-item flex items-center gap-3 p-3 text-sm">#}
+{#                            <i class="fas fa-key w-5 text-emerald-500"></i> Change Password#}
+{#                        </a>#}
+{#                        <div class="border-t border-emerald-900/30 my-1"></div>#}
+{#                        <a href="/myapp/logout/" class="dropdown-item dropdown-logout flex items-center gap-3 p-3 text-sm text-red-400">#}
+{#                            <i class="fas fa-sign-out-alt w-5"></i> Logout Session#}
+{#                        </a>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </header>#}
+{##}
+{#        <div class="p-10">#}
+{#            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 animate__animated animate__fadeInUp">#}
+{#                <div class="glass-card p-6 rounded-2xl action-card">#}
+{#                    <p class="text-slate-400 text-xs uppercase font-bold tracking-widest mb-1">Managed Systems</p>#}
+{#                    <h3 class="text-3xl font-bold text-emerald-50">32</h3>#}
+{#                </div>#}
+{#                <div class="glass-card p-6 rounded-2xl action-card">#}
+{#                    <p class="text-slate-400 text-xs uppercase font-bold tracking-widest mb-1">Assigned Labs</p>#}
+{#                    <h3 class="text-3xl font-bold text-emerald-50">02</h3>#}
+{#                </div>#}
+{#                <div class="glass-card p-6 rounded-2xl action-card">#}
+{#                    <p class="text-slate-400 text-xs uppercase font-bold tracking-widest mb-1">Active Allocations</p>#}
+{#                    <h3 class="text-3xl font-bold text-emerald-50">14</h3>#}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#            <div class="glass-card rounded-3xl p-12 flex flex-col items-center justify-center min-h-[350px] border-dashed border-2 border-emerald-900/50 animate__animated animate__zoomIn">#}
+{#                <div class="p-6 rounded-full bg-emerald-950/40 border border-emerald-500/20 mb-6">#}
+{#                    <i class="fas fa-laptop-code text-4xl text-emerald-500"></i>#}
+{#                </div>#}
+{#                <h3 class="text-xl font-bold text-emerald-100">Hardware Console Ready</h3>#}
+{#                <p class="text-slate-500 max-w-sm text-center mt-2 leading-relaxed">System ready for student-to-system mapping. Ensure all hardware is logged and allocated correctly for biometric verification.</p>#}
+{#            </div>#}
+{#        </div>#}
+{#    </main>#}
+{##}
+{#</body>#}
+{#</html>#}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lab Assistant Terminal | AI Lab Guard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #061626; color: #f8fafc; }
+        .sidebar-item { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 12px; margin: 4px 12px; }
+        .sidebar-item:hover { background: rgba(16, 185, 129, 0.1); color: #10b981; transform: translateX(5px); }
+
+        .glass-card { background: rgba(11, 34, 56, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(16, 185, 129, 0.1); }
+        .gradient-text { background: linear-gradient(90deg, #10b981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #112240; border-radius: 10px; }
+        .action-card { border-left: 4px solid #10b981; background: rgba(16, 185, 129, 0.05); }
+
+        /* Dropdown custom styles */
+        .dropdown-item { transition: all 0.2s; border-radius: 8px; color: #94a3b8; }
+        .dropdown-item:hover { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .dropdown-logout:hover { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+
+        /* Profile Image Specific Styling */
+        .profile-img-container { overflow: hidden; border: 2px solid rgba(16, 185, 129, 0.3); }
+        .profile-img-container img { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <aside class="w-72 bg-[#0a192f] border-r border-emerald-900/30 flex flex-col animate__animated animate__fadeInLeft">
+        <div class="p-8 text-2xl font-bold tracking-tight">
+            <span class="gradient-text"><i class="fas fa-microchip mr-2"></i>LAB ASSISTANT</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto pt-4">
+            <div class="px-6 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Lab Registry</div>
+            <nav class="space-y-1">
+                <a href="/myapp/labassist_view_help" class="sidebar-item flex items-center justify-between p-3 text-sm group">
+                    <div class="flex items-center">
+                        <i class="fas fa-bell w-6 text-orange-500 group-hover:animate-ring"></i>
+                        Student Alerts
+                    </div>
+                </a>
+
+                <a href="/myapp/labassist_view_alloc_labs" class="sidebar-item flex items-center p-3 text-sm">
+                    <i class="fas fa-door-open w-6 text-emerald-500"></i> My Labs
+                </a>
+                <a href="/myapp/labassist_view_stu_list" class="sidebar-item flex items-center p-3 text-sm">
+                    <i class="fas fa-users w-6 text-emerald-500"></i> Students
+                </a>
+                <a href="/myapp/labassist_view_system" class="sidebar-item flex items-center p-3 text-sm">
+                    <i class="fas fa-desktop w-6 text-emerald-500"></i> My Systems
+                </a>
+                <a href="/myapp/labassist_view_allocated_sys" class="sidebar-item flex items-center p-3 text-sm">
+                    <i class="fas fa-calendar-alt w-6 text-emerald-500"></i> Students and systems
+                </a>
+                <a href="/myapp/labassist_view_scheduled_lab" class="sidebar-item flex items-center p-3 text-sm">
+                    <i class="fas fa-calendar-alt w-6 text-emerald-500"></i> Lab Schedules
+                </a>
+            </nav>
+
+            <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Hardware Control</div>
+            <nav class="space-y-1">
+                <a href="/myapp/labassist_add_system_get" class="sidebar-item flex items-center p-3 text-sm border border-emerald-500/20">
+                    <i class="fas fa-plus-circle w-6"></i> Add PC
+                </a>
+                <a href="/myapp/labassist_alloc_systtostu_get" class="sidebar-item flex items-center p-3 text-sm bg-emerald-600 text-white hover:bg-emerald-500">
+                    <i class="fas fa-network-wired w-6"></i> Allocate System
+                </a>
+            </nav>
+
+            <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Terminal Logs</div>
+<nav class="space-y-1 pb-10">
+    <a href="/myapp/labassist_view_app_logs" class="sidebar-item flex items-center p-3 text-sm">
+        <i class="fas fa-microchip w-6 text-emerald-500"></i> App Logs
+    </a>
+    <a href="/myapp/labassist_view_file_logs" class="sidebar-item flex items-center p-3 text-sm">
+        <i class="fas fa-file-lines w-6 text-emerald-500"></i> File Activity Logs
+    </a>
+</nav>
+
+        </div>
+
+        <div class="p-6 border-t border-emerald-900/20 bg-[#081221]">
+            <div class="font-mono text-[10px] text-slate-600">
+                STATION: LAB_ASSIST_01
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col bg-[#061626] overflow-y-auto">
+        <header class="h-20 glass-card flex items-center justify-between px-10 z-10 sticky top-0 border-b border-emerald-900/30">
+            <div>
+                <h2 class="text-xl font-semibold text-emerald-50">Lab Assistant Dashboard</h2>
+                <p class="text-[10px] text-emerald-500 uppercase font-mono tracking-tighter">Hardware & Student Assignment</p>
+            </div>
+
+            <div x-data="{ open: false }" class="relative">
+                <button @click="open = !open" @click.away="open = false" class="flex items-center gap-4 group focus:outline-none">
+                    <div class="text-right hidden md:block">
+                        <p class="text-xs text-slate-500 transition-colors group-hover:text-emerald-400">Staff Access</p>
+                        <p class="text-sm font-bold flex items-center gap-2">Lab Assistant <i class="fas fa-chevron-down text-[10px] transition-transform" :class="open ? 'rotate-180' : ''"></i></p>
+                    </div>
+                    <div class="h-12 w-12 rounded-xl bg-emerald-900/20 profile-img-container shadow-lg shadow-emerald-900/20 transition-transform hover:scale-105 cursor-pointer">
+                        <img src="{{ user_photo_url }}" alt="Profile" onerror="this.src='https://ui-avatars.com/api/?name=Lab+Assistant&background=065f46&color=fff'">
+                    </div>
+                </button>
+
+                <div x-show="open"
+                     x-transition:enter="transition ease-out duration-200"
+                     x-transition:enter-start="opacity-0 scale-95 translate-y-[-10px]"
+                     x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                     class="absolute right-0 mt-3 w-60 glass-card rounded-2xl shadow-2xl border border-emerald-500/20 overflow-hidden z-50">
+                    <div class="p-2 space-y-1">
+                        <a href="/myapp/labassist_view_profile" class="dropdown-item flex items-center gap-3 p-3 text-sm">
+                            <i class="fas fa-id-badge w-5 text-emerald-500"></i> View Profile
+                        </a>
+                        <a href="/myapp/labassist_change_password" class="dropdown-item flex items-center gap-3 p-3 text-sm">
+                            <i class="fas fa-key w-5 text-emerald-500"></i> Change Password
+                        </a>
+                        <div class="border-t border-emerald-900/30 my-1"></div>
+                        <a href="/myapp/logout/" class="dropdown-item dropdown-logout flex items-center gap-3 p-3 text-sm text-red-400">
+                            <i class="fas fa-sign-out-alt w-5"></i> Logout Session
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-10">
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 animate__animated animate__fadeInUp">
+                <div class="glass-card p-6 rounded-2xl action-card">
+                    <p class="text-slate-400 text-xs uppercase font-bold tracking-widest mb-1">Managed Systems</p>
+                    <h3 class="text-3xl font-bold text-emerald-50">{{ system_count|default:"0" }}</h3>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl action-card">
+                    <p class="text-slate-400 text-xs uppercase font-bold tracking-widest mb-1">Assigned Labs</p>
+                    <h3 class="text-3xl font-bold text-emerald-50">{{ lab_count|default:"0" }}</h3>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl action-card">
+                    <p class="text-slate-400 text-xs uppercase font-bold tracking-widest mb-1">Active Allocations</p>
+                    <h3 class="text-3xl font-bold text-emerald-50">{{ allocation_count|default:"0" }}</h3>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-8 border border-emerald-500/10 animate__animated animate__fadeIn">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="p-3 bg-emerald-500/10 rounded-xl">
+                        <i class="fas fa-info-circle text-emerald-500 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-emerald-50">Current Lab Status</h3>
+                        <p class="text-xs text-slate-500">Operational Summary</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="p-5 bg-slate-900/50 rounded-2xl border border-slate-800 flex justify-between items-center">
+        <span class="text-sm text-slate-400">Ongoing Session:</span>
+        <span class="text-sm font-bold text-emerald-400">
+            {% if current %}{{ current.COURSE.course_name }} Sem {{ current.semester }}{% else %}No Active Session{% endif %}
+        </span>
+    </div>
+
+    <div class="p-5 bg-slate-900/50 rounded-2xl border border-slate-800 flex justify-between items-center">
+        <span class="text-sm text-slate-400">Active Lab:</span>
+        <span class="text-sm font-bold">
+            {% if current %}{{ current.LAB.name }}{% else %}N/A{% endif %}
+        </span>
+    </div>
+
+    <div class="p-5 bg-slate-900/50 rounded-2xl border border-slate-800 flex justify-between items-center">
+        <span class="text-sm text-slate-400">Next Scheduled:</span>
+        <span class="text-sm font-bold text-blue-400">
+            {% if next %}{{ next.COURSE.course_name }} ({{ next.from_hour }}){% else %}None{% endif %}
+        </span>
+    </div>
+
+    <div class="p-5 bg-slate-900/50 rounded-2xl border border-slate-800 flex justify-between items-center">
+        <span class="text-sm text-slate-400">Pending Requests:</span>
+        <span class="text-sm font-bold {% if pending_help > 0 %}text-red-500 animate-pulse{% else %}text-emerald-500{% endif %}">
+            {{ pending_help }} Active Signals
+        </span>
+    </div>
+</div>
+
+                <div class="mt-8 pt-6 border-t border-slate-800">
+                    <p class="text-xs text-slate-500 italic">
+                        Use the sidebar menu to perform hardware registration, system allocation, or view student details.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<script>
+    // 1. നോട്ടിഫിക്കേഷൻ പെർമിഷൻ ചോദിക്കുന്നു
+    if (Notification.permission !== "granted") {
+        Notification.requestPermission();
+    }
+
+    // 2. നിലവിലെ ഹെൽപ്പ് കൗണ്ട് സേവ് ചെയ്യുന്നു (Template-ൽ നിന്ന്)
+    let currentHelpCount = parseInt("{{ help_count|default:0 }}");
+
+    // 3. ഓരോ 10 സെക്കന്റിലും പുതിയ റിക്വസ്റ്റ് ഉണ്ടോ എന്ന് ചെക്ക് ചെയ്യുന്നു
+    function checkEmergency() {
+        // ലളിതമായ ഒരു അസിസ്റ്റന്റ് ഹോം പേജ് റീഫ്രഷ് അല്ലെങ്കിൽ ഒരു AJAX കോൾ വഴി ഇത് ചെയ്യാം
+        // നീ ഡാഷ്ബോർഡിൽ മെറ്റാ റിഫ്രഷ് ഇട്ടതുകൊണ്ട് പേജ് ലോഡ് ആകുമ്പോൾ തന്നെ ഇത് ചെക്ക് ചെയ്യും
+
+        if (currentHelpCount > 0) {
+            if (Notification.permission === "granted") {
+                new Notification("EMERGENCY SIGNAL", {
+                    body: "You have " + currentHelpCount + " pending student help requests!",
+                    icon: "https://cdn-icons-png.flaticon.com/512/595/595067.png", // ഒരു വാണിംഗ് ഐക്കൺ
+                    tag: "help-alert" // ഒരേ നോട്ടിഫിക്കേഷൻ ആവർത്തിക്കാതിരിക്കാൻ
+                });
+
+                // ഒരു സൗണ്ട് പ്ലേ ചെയ്യുന്നു
+                var audio = new Audio('https://www.soundjay.com/buttons/beep-01a.mp3');
+                audio.play();
+            }
+        }
+    }
+
+    // പേജ് ലോഡ് ആകുമ്പോൾ തന്നെ നോട്ടിഫിക്കേഷൻ കാണിക്കാൻ
+    window.onload = checkEmergency;
+</script>
+
+
+
+</body>
+</html>

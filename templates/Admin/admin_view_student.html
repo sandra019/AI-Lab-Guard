@@ -1,0 +1,337 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>view students</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">Students</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>#</th>#}
+{#          <th>Name</th>#}
+{#          <th>Phone_no</th>#}
+{#          <th>Email</th>#}
+{#          <th>Dob</th>#}
+{#          <th>Gender</th>#}
+{#            <th>Course</th>#}
+{#          <th>Sem</th>#}
+{#          <th>Place</th>#}
+{#          <th>City</th>#}
+{#          <th>State</th>#}
+{#          <th>Pin</th>#}
+{#            <th>Photo</th>#}
+{#            <th></th>#}
+{#            <th></th>#}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#        <!-- Sample Data Row -->#}
+{#        {% for i in data %}#}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#          <td>{{ i.name }}</td>#}
+{#          <td>{{ i.phone_no }}</td>#}
+{#          <td>{{ i.email }}</td>#}
+{#          <td>{{ i.dob }}</td>#}
+{#          <td>{{ i.gender }}</td>#}
+{#            <td>{{ i.COURSE.course_name }}</td>#}
+{#          <td>{{ i.sem }}</td>#}
+{#          <td>{{ i.place }}</td>#}
+{#          <td>{{ i.city }}</td>#}
+{#          <td>{{ i.state }}</td>#}
+{#          <td>{{ i.pin }}</td>#}
+{#          <td><img src="{{ i.photo }}" class="img-thumbnail" width="50" height="50"></td>#}
+{#       <td><a href="/myapp/admin_edit_student_get/{{ i.id }}/" class="btn btn-primary">Edit</a></td>#}
+{##}
+{#       <td><a href="/myapp/admin_delete_student_get/{{ i.id }}/" class="btn btn-danger">Delete</a></td>#}
+{##}
+{#        </tr>#}
+{#        {% endfor %}#}
+{#        <!-- Add more rows dynamically from backend -->#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{##}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Directory | AI LAB GUARD</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .main-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-item {
+            color: #94a3b8;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            margin: 0 1rem;
+        }
+
+        .sidebar-item:hover, .sidebar-item.active {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+
+        /* DataTable Search with Emerald Icon Box */
+        .dataTables_wrapper .dataTables_filter {
+            margin-bottom: 30px;
+            float: left !important;
+            position: relative;
+        }
+
+        .dataTables_wrapper .dataTables_filter::before {
+            content: '\f002';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 34px;
+            width: 34px;
+            background: #ffffff;
+            color: #10b981;
+            border-radius: 10px;
+            display: flex;
+            align-items: center; justify-content: center;
+            z-index: 10;
+            border: 1px solid #dcfce7;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .dataTables_wrapper .dataTables_filter input {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #0f172a;
+            padding: 12px 12px 12px 60px !important;
+            border-radius: 16px;
+            width: 350px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            outline: none !important;
+        }
+
+        /* Table Structure */
+        table.dataTable.no-footer { border-bottom: none !important; }
+        #registrationTable { border: none !important; border-collapse: separate !important; border-spacing: 0 12px !important; width: 100% !important; }
+
+        #registrationTable thead th {
+            background: transparent;
+            color: #94a3b8;
+            text-transform: uppercase;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            border: none !important;
+            padding-bottom: 10px !important;
+        }
+
+        /* Row Design */
+        .record-row td {
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0 !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            padding: 1.25rem 1.5rem !important;
+            vertical-align: middle;
+        }
+
+        .card-left { border-radius: 18px 0 0 18px !important; border-left: 1px solid #e2e8f0 !important; }
+        .card-right { border-radius: 0 18px 18px 0 !important; border-right: 1px solid #e2e8f0 !important; }
+
+        .student-img {
+            border: 2px solid #10b981;
+            padding: 2px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .mini-icon-box {
+            height: 32px; width: 32px;
+            background: #ffffff; color: #10b981;
+            border-radius: 8px; border: 1px solid #dcfce7;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .action-btn {
+            padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 11px;
+            transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; text-decoration: none !important;
+        }
+        .edit-btn { background: #ecfdf5; color: #059669; border: 1px solid #d1fae5; }
+        .edit-btn:hover { background: #10b981; color: white; border-color: #10b981; }
+
+        .delete-btn { background: #fef2f2; color: #dc2626; border: 1px solid #fee2e2; }
+        .delete-btn:hover { background: #ef4444; color: white; border-color: #ef4444; }
+
+        .page-item.active .page-link { background-color: #10b981 !important; border-color: #10b981 !important; color: white !important; }
+        .page-link { color: #64748b !important; border: none !important; margin: 0 3px; border-radius: 8px !important; }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        {% include 'Admin/admin_sidebar.html' %}
+
+        <div class="content-area">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                    <div class="flex items-center gap-5">
+                        <div class="h-12 w-1.5 bg-emerald-500 rounded-full"></div>
+                        <div>
+                            <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Student <span class="text-emerald-600">Registry</span></h1>
+                            <p class="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em]">Academic Data // AI LAB GUARD</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <a href="/myapp/admin_home" class="border-2 border-slate-200 text-slate-600 px-6 py-3.5 rounded-2xl font-bold flex items-center gap-2 hover:bg-slate-50 transition-all no-underline">
+                            <i class="fas fa-arrow-left text-xs"></i>
+                            BACK
+                        </a>
+
+                        <a href="/myapp/admin_add_student_get" class="bg-slate-900 text-white px-6 py-3.5 rounded-2xl font-bold flex items-center gap-2 hover:bg-emerald-600 transition-all shadow-lg no-underline">
+                            <i class="fas fa-plus text-xs"></i>
+                            REGISTER STUDENT
+                        </a>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table id="registrationTable" class="table">
+                        <thead>
+                            <tr>
+                                <th width="5%">Ref</th>
+                                <th width="25%">Student Details</th>
+                                <th width="20%">Course & Sem</th>
+                                <th width="20%">Contact Info</th>
+                                <th width="15%">Location</th>
+                                <th width="15%" class="text-right">Operations</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in data %}
+                            <tr class="record-row group">
+                                <td class="card-left font-mono text-[10px] opacity-40">0{{ forloop.counter }}</td>
+                                <td>
+                                    <div class="flex items-center gap-4">
+                                        <img src="{{ i.photo }}" class="h-11 w-11 student-img" alt="Student">
+                                        <div>
+                                            <div class="font-bold text-slate-800 text-sm">{{ i.name }}</div>
+                                            <div class="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider">{{ i.gender }} • {{ i.dob }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                        <div class="mini-icon-box">
+                                            <i class="fas fa-graduation-cap"></i>
+                                        </div>
+                                        <div class="flex flex-col">
+                                            <span class="text-[11px] font-extrabold text-emerald-600 uppercase tracking-tight">{{ i.COURSE.course_name }}</span>
+                                            <span class="text-[10px] font-bold text-slate-400 uppercase">Sem {{ i.sem }}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="flex flex-col gap-1">
+                                        <span class="text-xs font-semibold text-slate-700 flex items-center gap-2">
+                                            <i class="fas fa-phone-alt text-[10px] text-emerald-500"></i> {{ i.phone_no }}
+                                        </span>
+                                        <span class="text-[11px] text-slate-500 flex items-center gap-2">
+                                            <i class="fas fa-envelope text-[10px] text-emerald-500"></i> {{ i.email }}
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="text-xs font-semibold text-slate-700">{{ i.city }}, {{ i.state }}</div>
+                                    <div class="text-[10px] text-slate-400 font-mono">{{ i.pin }}</div>
+                                </td>
+                                <td class="card-right text-right">
+                                    <div class="flex justify-end gap-2">
+                                        <a href="/myapp/admin_edit_student_get/{{ i.id }}/" class="action-btn edit-btn">
+                                            <i class="fas fa-user-edit"></i> Edit
+                                        </a>
+                                        <a href="/myapp/admin_delete_student_get/{{ i.id }}/" class="action-btn delete-btn" onclick="return confirm('Confirm permanent deletion?')">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#registrationTable').DataTable({
+                "dom": '<"top"f>rt<"bottom"ip><"clear">',
+                "pageLength": 10,
+                "language": {
+                    "search": "",
+                    "searchPlaceholder": "Search directory...",
+                    "paginate": {
+                        "previous": "<i class='fas fa-chevron-left'></i>",
+                        "next": "<i class='fas fa-chevron-right'></i>"
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

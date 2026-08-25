@@ -1,0 +1,801 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>AI Lab Guard | Secure Admin</title>#}
+{#    <script src="https://cdn.tailwindcss.com"></script>#}
+{#    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>#}
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">#}
+{#    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">#}
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>#}
+{##}
+{#    <style>#}
+{#        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #061626; color: #f8fafc; }#}
+{#        .sidebar-item { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 12px; margin: 4px 12px; }#}
+{#        .sidebar-item:hover { background: rgba(16, 185, 129, 0.1); color: #10b981; transform: translateX(5px); }#}
+{#        .sidebar-item.active { background: #10b981; color: white; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }#}
+{#        .glass-card { background: rgba(11, 34, 56, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(16, 185, 129, 0.1); }#}
+{#        .gradient-text { background: linear-gradient(90deg, #10b981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }#}
+{#        ::-webkit-scrollbar { width: 5px; }#}
+{#        ::-webkit-scrollbar-thumb { background: #112240; border-radius: 10px; }#}
+{#        .stat-icon-bg { background: rgba(16, 185, 129, 0.1); }#}
+{##}
+{#        /* Dropdown custom styles */#}
+{#        .dropdown-item { transition: all 0.2s; border-radius: 8px; }#}
+{#        .dropdown-item:hover { background: rgba(16, 185, 129, 0.1); color: #10b981; }#}
+{#        .dropdown-logout:hover { background: rgba(239, 68, 68, 0.1); color: #ef4444; }#}
+{#    </style>#}
+{#</head>#}
+{#<body class="flex h-screen overflow-hidden">#}
+{##}
+{#<aside class="w-72 bg-[#0a192f] border-r border-emerald-900/30 flex flex-col animate__animated animate__fadeInLeft">#}
+{#    <div class="p-8 text-2xl font-bold tracking-tight">#}
+{#        <span class="gradient-text"><i class="fas fa-shield-halved mr-2"></i>AI LAB GUARD</span>#}
+{#    </div>#}
+{##}
+{#    <div class="flex-1 overflow-y-auto pt-4">#}
+{#        <div class="px-6 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Inquiry & View</div>#}
+{#        <nav class="space-y-1">#}
+{#            <a href="/myapp/admin_view_tutor" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-chalkboard-teacher w-6 text-emerald-500"></i> View Tutor</a>#}
+{##}
+{#            <a href="/myapp/admin_view_tutor_per" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-star w-6 text-emerald-500"></i> View tutor performance</a>#}
+{##}
+{##}
+{#            <a href="/myapp/admin_view_lab_assistants" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-user-shield w-6 text-emerald-500"></i> View Lab Assistants</a>#}
+{#            <a href="/myapp/admin_view_student" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-user-graduate w-6 text-emerald-500"></i> View Student</a>#}
+{#            <a href="/myapp/admin_view_course" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-graduation-cap w-6 text-emerald-500"></i> View Course</a>#}
+{#            <a href="/myapp/admin_view_dept" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-building w-6 text-emerald-500"></i> View Department</a>#}
+{#            <a href="/myapp/admin_view_lab" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-flask w-6 text-emerald-500"></i> View Lab</a>#}
+{#            <a href="/myapp/admin_view_sub" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-book w-6 text-emerald-500"></i> View Subjects</a>#}
+{#            <a href="/myapp/admin_view_scheduled_lab" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-calendar-alt w-6 text-emerald-500"></i> View Scheduled Lab</a>#}
+{#        </nav>#}
+{##}
+{#        <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Registration</div>#}
+{#        <nav class="space-y-1">#}
+{#            <a href="/myapp/admin_add_tutor_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-plus-square w-6"></i> Add Tutor</a>#}
+{#            <a href="/myapp/admin_add_lab_assistants_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-plus-square w-6"></i> Add Lab Assistants</a>#}
+{#            <a href="/myapp/admin_add_student_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-user-plus w-6"></i> Add Student</a>#}
+{#            <a href="/myapp/admin_add_sub_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-file-medical w-6"></i> Add Subject</a>#}
+{#            <a href="/myapp/admin_add_course_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-folder-plus w-6"></i> Add Course</a>#}
+{#            <a href="/myapp/admin_add_dept_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-university w-6"></i> Add Department</a>#}
+{#            <a href="/myapp/admin_add_lab_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-vial w-6"></i> Add Lab</a>#}
+{#        </nav>#}
+{##}
+{#        <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Control & Logic</div>#}
+{#        <nav class="space-y-1 pb-10">#}
+{#            <a href="/myapp/admin_allocate_lab_get" class="sidebar-item flex items-center p-3 text-sm border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-bold"><i class="fas fa-tasks w-6"></i> Allocate Lab</a>#}
+{#            <a href="/myapp/admin_assign_sub_get" class="sidebar-item flex items-center p-3 text-sm border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-bold"><i class="fas fa-tags w-6"></i> Assign Subjects</a>#}
+{#            <a href="/myapp/admin_schedule_lab_get" class="sidebar-item flex items-center p-3 text-sm border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-bold"><i class="fas fa-clock w-6"></i> Schedule Lab</a>#}
+{#        </nav>#}
+{#    </div>#}
+{#</aside>#}
+{##}
+{#    <main class="flex-1 flex flex-col bg-[#061626] overflow-y-auto">#}
+{#        <header class="h-20 glass-card flex items-center justify-between px-10 z-10 sticky top-0 border-b border-emerald-900/30">#}
+{#            <h2 class="text-xl font-semibold text-emerald-50">Admin Control Center</h2>#}
+{##}
+{#            <div x-data="{ open: false }" class="relative">#}
+{#                <button @click="open = !open" @click.away="open = false" class="flex items-center gap-4 group focus:outline-none">#}
+{#                    <div class="text-right hidden md:block">#}
+{#                        <p class="text-[10px] text-emerald-500 font-mono tracking-tighter uppercase group-hover:text-emerald-400 transition-colors">Security Clearanced</p>#}
+{#                        <p class="text-sm font-bold flex items-center gap-2">Superuser <i class="fas fa-chevron-down text-[10px] transition-transform" :class="open ? 'rotate-180' : ''"></i></p>#}
+{#                    </div>#}
+{#                    <div class="h-10 w-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold shadow-lg shadow-emerald-900/40 group-hover:bg-emerald-500 transition-all border border-emerald-400/20 overflow-hidden">#}
+{#                        <img src="{{ user_photo_url }}" alt="Admin" class="w-full h-full object-cover" onerror="this.style.display='none'">#}
+{#                        <i class="fas fa-user-tie"></i>#}
+{#                    </div>#}
+{#                </button>#}
+{##}
+{#                <div x-show="open"#}
+{#                     x-transition:enter="transition ease-out duration-200"#}
+{#                     x-transition:enter-start="opacity-0 scale-95 translate-y-[-10px]"#}
+{#                     x-transition:enter-end="opacity-100 scale-100 translate-y-0"#}
+{#                     x-transition:leave="transition ease-in duration-75"#}
+{#                     x-transition:leave-start="opacity-100 scale-100 translate-y-0"#}
+{#                     x-transition:leave-end="opacity-0 scale-95 translate-y-[-10px]"#}
+{#                     class="absolute right-0 mt-3 w-56 glass-card rounded-2xl shadow-2xl border border-emerald-500/20 overflow-hidden z-50">#}
+{#                    <div class="p-2 space-y-1">#}
+{#                        <a href="/myapp/admin_edit_profile" class="dropdown-item flex items-center gap-3 p-3 text-sm">#}
+{#                            <i class="fas fa-user-edit w-5 text-emerald-500"></i> Edit Profile#}
+{#                        </a>#}
+{#                        <a href="/myapp/admin_change_password" class="dropdown-item flex items-center gap-3 p-3 text-sm">#}
+{#                            <i class="fas fa-key w-5 text-emerald-500"></i> Change Password#}
+{#                        </a>#}
+{#                        <div class="border-t border-emerald-900/30 my-1"></div>#}
+{#                        <a href="/myapp/logout/" class="dropdown-item dropdown-logout flex items-center gap-3 p-3 text-sm text-red-400">#}
+{#                            <i class="fas fa-sign-out-alt w-5"></i> Logout Session#}
+{#                        </a>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </header>#}
+{##}
+{#        <div class="p-10">#}
+{#            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10 animate__animated animate__fadeInUp">#}
+{#                <div class="glass-card p-6 rounded-2xl group hover:border-emerald-500/50 transition-all">#}
+{#                    <div class="stat-icon-bg w-12 h-12 flex items-center justify-center rounded-xl mb-4">#}
+{#                        <i class="fas fa-user-check text-emerald-500 text-xl"></i>#}
+{#                    </div>#}
+{#                    <p class="text-slate-400 text-xs uppercase font-bold tracking-widest">Active Tutors</p>#}
+{#                    <h3 class="text-3xl font-bold text-emerald-50">14</h3>#}
+{#                </div>#}
+{#                <div class="glass-card p-6 rounded-2xl group hover:border-emerald-500/50 transition-all">#}
+{#                    <div class="stat-icon-bg w-12 h-12 flex items-center justify-center rounded-xl mb-4">#}
+{#                        <i class="fas fa-desktop text-emerald-500 text-xl"></i>#}
+{#                    </div>#}
+{#                    <p class="text-slate-400 text-xs uppercase font-bold tracking-widest">Lab Count</p>#}
+{#                    <h3 class="text-3xl font-bold text-emerald-50">06</h3>#}
+{#                </div>#}
+{#                <div class="glass-card p-6 rounded-2xl group hover:border-emerald-500/50 transition-all">#}
+{#                    <div class="stat-icon-bg w-12 h-12 flex items-center justify-center rounded-xl mb-4">#}
+{#                        <i class="fas fa-clock text-emerald-500 text-xl"></i>#}
+{#                    </div>#}
+{#                    <p class="text-slate-400 text-xs uppercase font-bold tracking-widest">Slots Fixed</p>#}
+{#                    <h3 class="text-3xl font-bold text-emerald-50">48</h3>#}
+{#                </div>#}
+{#                <div class="glass-card p-6 rounded-2xl group hover:border-emerald-500/50 transition-all">#}
+{#                    <div class="stat-icon-bg w-12 h-12 flex items-center justify-center rounded-xl mb-4">#}
+{#                        <i class="fas fa-user-graduate text-emerald-500 text-xl"></i>#}
+{#                    </div>#}
+{#                    <p class="text-slate-400 text-xs uppercase font-bold tracking-widest">Total Students</p>#}
+{#                    <h3 class="text-3xl font-bold text-emerald-50">240</h3>#}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#            <div class="glass-card rounded-3xl p-12 flex flex-col items-center justify-center min-h-[400px] border-dashed border-2 border-emerald-900/50 animate__animated animate__zoomIn">#}
+{#                <div class="p-6 rounded-full bg-emerald-950/40 border border-emerald-500/20 mb-6">#}
+{#                    <i class="fas fa-terminal text-4xl text-emerald-500"></i>#}
+{#                </div>#}
+{#                <h3 class="text-xl font-bold text-emerald-100">Terminal Ready</h3>#}
+{#                <p class="text-slate-500 max-w-sm text-center mt-2 leading-relaxed">System initialized. Use the navigation sidebar to manage administrative entities or perform dynamic lab allocations.</p>#}
+{#            </div>#}
+{#        </div>#}
+{#    </main>#}
+{##}
+{#</body>#}
+{#</html>#}
+
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>AI Lab Guard | Secure Admin</title>#}
+{#    <script src="https://cdn.tailwindcss.com"></script>#}
+{#    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>#}
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">#}
+{#    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">#}
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>#}
+{##}
+{#    <style>#}
+{#        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #061626; color: #f8fafc; }#}
+{#        .sidebar-item { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 12px; margin: 4px 12px; color: #94a3b8; }#}
+{#        .sidebar-item:hover { background: rgba(16, 185, 129, 0.1); color: #10b981; transform: translateX(5px); }#}
+{#        .sidebar-item.active { background: #10b981; color: white; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }#}
+{##}
+{#        .glass-card { background: rgba(11, 34, 56, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(16, 185, 129, 0.1); }#}
+{#        .gradient-text { background: linear-gradient(90deg, #10b981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }#}
+{##}
+{#        ::-webkit-scrollbar { width: 5px; }#}
+{#        ::-webkit-scrollbar-thumb { background: #112240; border-radius: 10px; }#}
+{##}
+{#        .stat-icon-bg { background: rgba(16, 185, 129, 0.1); }#}
+{#        .dropdown-item { transition: all 0.2s; border-radius: 8px; color: #94a3b8; }#}
+{#        .dropdown-item:hover { background: rgba(16, 185, 129, 0.1); color: #10b981; }#}
+{#        .dropdown-logout:hover { background: rgba(239, 68, 68, 0.1); color: #ef4444; }#}
+{##}
+{#        .pulse-emerald { animation: pulse 2s infinite; }#}
+{#        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }#}
+{#    </style>#}
+{#</head>#}
+{#<body class="flex h-screen overflow-hidden">#}
+{##}
+{#<aside class="w-72 bg-[#0a192f] border-r border-emerald-900/30 flex flex-col animate__animated animate__fadeInLeft">#}
+{#    <div class="p-8 text-2xl font-bold tracking-tight">#}
+{#        <span class="gradient-text"><i class="fas fa-shield-halved mr-2"></i>AI LAB GUARD</span>#}
+{#    </div>#}
+{##}
+{#    <div class="flex-1 overflow-y-auto pt-4">#}
+{#        <div class="px-6 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Inquiry & View</div>#}
+{#        <nav class="space-y-1">#}
+{#            <a href="/myapp/admin_home" class="sidebar-item active flex items-center p-3 text-sm"><i class="fas fa-th-large w-6"></i> Command Home</a>#}
+{#            <a href="/myapp/admin_view_tutor" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-chalkboard-teacher w-6 text-emerald-500"></i> Tutors</a>#}
+{#            <a href="/myapp/admin_view_lab_assistants" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-user-shield w-6 text-emerald-500"></i> Lab Assistants</a>#}
+{#            <a href="/myapp/admin_view_student" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-user-graduate w-6 text-emerald-500"></i> Students</a>#}
+{#            <a href="/myapp/admin_view_course" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-graduation-cap w-6 text-emerald-500"></i> Courses</a>#}
+{#            <a href="/myapp/admin_view_dept" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-building w-6 text-emerald-500"></i> Departments</a>#}
+{#            <a href="/myapp/admin_view_lab" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-flask w-6 text-emerald-500"></i> Labs</a>#}
+{#            <a href="/myapp/admin_view_sub" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-book w-6 text-emerald-500"></i> Subjects</a>#}
+{#            <a href="/myapp/admin_view_scheduled_lab" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-calendar-alt w-6 text-emerald-500"></i> Lab Schedules</a>#}
+{#            <a href="/myapp/admin_view_tutor_per" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-star w-6 text-emerald-500"></i> Tutor Performance</a>#}
+{#    </nav>#}
+{#            <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Allocations</div>#}
+{#        <nav class="space-y-1">#}
+{#            <a href="/myapp/admin_view_allocated_labs" class="sidebar-item flex items-center p-3 text-sm">#}
+{#        <i class="fas fa-network-wired w-6 text-emerald-500"></i> Allocated Labs#}
+{#    </a>#}
+{#    <a href="/myapp/admin_view_allocated_sub" class="sidebar-item flex items-center p-3 text-sm">#}
+{#        <i class="fas fa-book-reader w-6 text-emerald-500"></i> Allocated Subjects#}
+{#    </a>#}
+{##}
+{#        </nav>#}
+{##}
+{#        <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Registration</div>#}
+{#        <nav class="space-y-1">#}
+{#            <a href="/myapp/admin_add_tutor_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-plus-square w-6"></i> Add Tutor</a>#}
+{#            <a href="/myapp/admin_add_lab_assistants_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-plus-square w-6"></i> Add Lab Assistants</a>#}
+{#            <a href="/myapp/admin_add_student_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-user-plus w-6"></i> Add Student</a>#}
+{#            <a href="/myapp/admin_add_sub_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-file-medical w-6"></i> Add Subject</a>#}
+{#            <a href="/myapp/admin_add_course_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-folder-plus w-6"></i> Add Course</a>#}
+{#            <a href="/myapp/admin_add_dept_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-university w-6"></i> Add Department</a>#}
+{#            <a href="/myapp/admin_add_lab_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-vial w-6"></i> Add Lab</a>#}
+{#        </nav>#}
+{##}
+{#        <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Control & Logic</div>#}
+{#        <nav class="space-y-1 pb-10">#}
+{#            <a href="/myapp/admin_allocate_lab_get" class="sidebar-item flex items-center p-3 text-sm border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-bold"><i class="fas fa-tasks w-6"></i> Allocate Lab</a>#}
+{#            <a href="/myapp/admin_assign_sub_get" class="sidebar-item flex items-center p-3 text-sm border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-bold"><i class="fas fa-tags w-6"></i> Assign Subjects</a>#}
+{#            <a href="/myapp/admin_schedule_lab_get" class="sidebar-item flex items-center p-3 text-sm border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-bold"><i class="fas fa-clock w-6"></i> Schedule Lab</a>#}
+{#        </nav>#}
+{##}
+{#        <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">System Maintenance</div>#}
+{#<nav class="space-y-1 pb-10">#}
+{#    <a href="/myapp/view_app_logs" class="sidebar-item flex items-center p-3 text-sm">#}
+{#        <i class="fas fa-terminal w-6 text-emerald-500"></i> App Activity Logs#}
+{#    </a>#}
+{#    <a href="/myapp/view_file_logs" class="sidebar-item flex items-center p-3 text-sm">#}
+{#        <i class="fas fa-file-code w-6 text-emerald-500"></i> System File Logs#}
+{#    </a>#}
+{#</nav>#}
+{#    </div>#}
+{#</aside>#}
+{##}
+{#<main class="flex-1 flex flex-col bg-[#061626] overflow-y-auto">#}
+{#    <header class="h-20 glass-card flex items-center justify-between px-10 z-10 sticky top-0 border-b border-emerald-900/30">#}
+{#        <h2 class="text-xl font-semibold text-emerald-50">Admin Control Center</h2>#}
+{##}
+{#        <div x-data="{ open: false }" class="relative">#}
+{#            <button @click="open = !open" @click.away="open = false" class="flex items-center gap-4 group focus:outline-none">#}
+{#                <div class="text-right hidden md:block">#}
+{#                    <p class="text-[10px] text-emerald-500 font-mono tracking-tighter uppercase font-bold">System Status: Optimal</p>#}
+{#                    <p class="text-sm font-bold flex items-center gap-2">Superuser <i class="fas fa-chevron-down text-[10px] transition-transform" :class="open ? 'rotate-180' : ''"></i></p>#}
+{#                </div>#}
+{#                <div class="h-10 w-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold shadow-lg shadow-emerald-900/40 group-hover:bg-emerald-500 transition-all border border-emerald-400/20 overflow-hidden">#}
+{#                    <img src="{{ user_photo_url }}" alt="Admin" class="w-full h-full object-cover" onerror="this.style.display='none'">#}
+{#                    <i class="fas fa-user-tie"></i>#}
+{#                </div>#}
+{#            </button>#}
+{##}
+{#            <div x-show="open" x-cloak class="absolute right-0 mt-3 w-56 glass-card rounded-2xl shadow-2xl border border-emerald-500/20 overflow-hidden z-50">#}
+{#                <div class="p-2 space-y-1">#}
+{#                    <a href="/myapp/admin_view_profile" class="dropdown-item flex items-center gap-3 p-3 text-sm">#}
+{#                        <i class="fas fa-user-edit w-5 text-emerald-500"></i> View Profile#}
+{#                    </a>#}
+{#                    <a href="/myapp/admin_change_password" class="dropdown-item flex items-center gap-3 p-3 text-sm">#}
+{#                        <i class="fas fa-key w-5 text-emerald-500"></i> Change Password#}
+{#                    </a>#}
+{#                    <div class="border-t border-emerald-900/30 my-1"></div>#}
+{#                    <a href="/myapp/logout/" class="dropdown-item dropdown-logout flex items-center gap-3 p-3 text-sm text-red-400">#}
+{#                        <i class="fas fa-sign-out-alt w-5"></i> Logout Session#}
+{#                    </a>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </header>#}
+{##}
+{#    <div class="p-10">#}
+{#        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 animate__animated animate__fadeInUp">#}
+{#            <div class="glass-card p-6 rounded-2xl group hover:border-emerald-500/50 transition-all">#}
+{#                <div class="stat-icon-bg w-12 h-12 flex items-center justify-center rounded-xl mb-4 text-emerald-500">#}
+{#                    <i class="fas fa-user-tie text-xl"></i>#}
+{#                </div>#}
+{#                <p class="text-slate-400 text-xs uppercase font-bold tracking-widest">Active Tutors</p>#}
+{#                <h3 class="text-3xl font-bold text-emerald-50">{{ tutor_count|default:"14" }}</h3>#}
+{#            </div>#}
+{#            <div class="glass-card p-6 rounded-2xl group hover:border-emerald-500/50 transition-all">#}
+{#                <div class="stat-icon-bg w-12 h-12 flex items-center justify-center rounded-xl mb-4 text-emerald-500">#}
+{#                    <i class="fas fa-user-shield text-xl"></i>#}
+{#                </div>#}
+{#                <p class="text-slate-400 text-xs uppercase font-bold tracking-widest">Lab Assistants</p>#}
+{#                <h3 class="text-3xl font-bold text-emerald-50">{{ assistant_count|default:"08" }}</h3>#}
+{#            </div>#}
+{##}
+{#            <div class="glass-card p-6 rounded-2xl group hover:border-emerald-500/50 transition-all">#}
+{#                <div class="stat-icon-bg w-12 h-12 flex items-center justify-center rounded-xl mb-4 text-emerald-500">#}
+{#                    <i class="fas fa-user-graduate text-xl"></i>#}
+{#                </div>#}
+{#                <p class="text-slate-400 text-xs uppercase font-bold tracking-widest">Total Students</p>#}
+{#                <h3 class="text-3xl font-bold text-emerald-50">{{ student_count|default:"240" }}</h3>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 animate__animated animate__fadeIn">#}
+{##}
+{#           <div class="lg:col-span-2 glass-card rounded-3xl p-8 border border-emerald-500/10">#}
+{#    <div class="flex items-center justify-between mb-8">#}
+{#        <div>#}
+{#            <h3 class="text-xl font-bold text-emerald-50">System Monitoring Hub</h3>#}
+{#            <p class="text-xs text-slate-500">Infrastructure & Academic Oversight</p>#}
+{#        </div>#}
+{#        <div class="flex items-center gap-2">#}
+{#            <div class="w-2 h-2 rounded-full bg-emerald-500 pulse-emerald"></div>#}
+{#            <span class="text-[10px] text-emerald-500 font-mono font-bold uppercase">Network Online</span>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <div class="space-y-4">#}
+{#        <div class="p-6 bg-slate-900/40 rounded-2xl border border-slate-800 flex items-center gap-6">#}
+{#            <div class="h-12 w-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500">#}
+{#                <i class="fas fa-calendar-alt text-xl"></i>#}
+{#            </div>#}
+{#            <div class="flex-1">#}
+{#                <p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">#}
+{#                    {% if is_live %}Current Global Session{% else %}Next Scheduled Session{% endif %}#}
+{#                </p>#}
+{##}
+{#                {% if display_session %}#}
+{#                    <p class="text-lg font-semibold text-slate-200">#}
+{#                        {{ display_session.COURSE.course_name }} (Sem {{ display_session.semester }})#}
+{#                    </p>#}
+{#                    <p class="text-xs text-emerald-500/80">#}
+{#                        {{ display_session.LAB.name }} • Starts at {{ display_session.from_hour }}#}
+{#                    </p>#}
+{#                {% else %}#}
+{#                    <p class="text-lg font-semibold text-slate-400">No Active Schedules</p>#}
+{#                    <p class="text-xs text-slate-500 italic">Standby mode active</p>#}
+{#                {% endif %}#}
+{#            </div>#}
+{##}
+{#            <div class="text-right">#}
+{#                {% if is_live %}#}
+{#                    <span class="text-[10px] px-2 py-1 bg-emerald-500/10 text-emerald-500 rounded border border-emerald-500/20 shadow-[0_0_10px_rgba(16,185,129,0.2)]">LIVE</span>#}
+{#                {% elif display_session %}#}
+{#                    <span class="text-[10px] px-2 py-1 bg-blue-500/10 text-blue-400 rounded border border-blue-500/20">UPCOMING</span>#}
+{#                {% endif %}#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#        <div class="p-6 bg-emerald-500/5 rounded-2xl border border-emerald-500/10 flex items-start gap-4">#}
+{#            <i class="fas fa-info-circle text-emerald-500 mt-1"></i>#}
+{#            <div>#}
+{#                <h4 class="text-sm font-bold text-emerald-400">Administrative Log</h4>#}
+{#                <p class="text-xs text-slate-400 mt-1 leading-relaxed">#}
+{#                    Infrastructure is currently operating at optimal capacity with <b>{{ system_count }}</b> terminals registered.#}
+{#                    Currently, there are <b class="{% if pending_help > 0 %}text-red-400{% else %}text-emerald-400{% endif %}">{{ pending_help }}</b> unaddressed help signals in the network.#}
+{#                    All systems are synchronized with the central master database.#}
+{#                </p>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
+{##}
+{#            <div class="glass-card rounded-3xl p-8">#}
+{#                <h3 class="text-sm font-bold text-slate-300 mb-6 uppercase tracking-widest">Active Entities</h3>#}
+{#                <div class="space-y-6">#}
+{#                    <div class="flex items-center justify-between">#}
+{#                        <div class="flex items-center gap-3">#}
+{#                            <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400">#}
+{#                                <i class="fas fa-university text-xs"></i>#}
+{#                            </div>#}
+{#                            <span class="text-sm text-slate-300">Departments</span>#}
+{#                        </div>#}
+{#                        <span class="text-xs font-bold text-slate-500">{{ dept_count|default:"03" }}</span>#}
+{#                    </div>#}
+{#                    <div class="flex items-center justify-between">#}
+{#                        <div class="flex items-center gap-3">#}
+{#                            <div class="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400">#}
+{#                                <i class="fas fa-id-card text-xs"></i>#}
+{#                            </div>#}
+{#                            <span class="text-sm text-slate-300">Total Courses</span>#}
+{#                        </div>#}
+{#                        <span class="text-xs font-bold text-slate-500">{{ course_count|default:"05" }}</span>#}
+{#                    </div>#}
+{#                    <div class="flex items-center justify-between">#}
+{#                        <div class="flex items-center gap-3">#}
+{#                            <div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400">#}
+{#                                <i class="fas fa-book-open text-xs"></i>#}
+{#                            </div>#}
+{#                            <span class="text-sm text-slate-300">Total Subjects</span>#}
+{#                        </div>#}
+{#                        <span class="text-xs font-bold text-slate-500">{{ sub_count|default:"24" }}</span>#}
+{#                    </div>#}
+{##}
+{#            <div class="flex items-center justify-between">#}
+{#            <div class="flex items-center gap-3">#}
+{#                <div class="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 ">#}
+{#                    <i class="fas fa-desktop text-xs"></i>#}
+{#                </div>#}
+{#                <span class="text-sm text-slate-300 ">Total Labs</span>#}
+{#            </div>#}
+{#            <span class="text-xs font-bold text-slate-500">{{ lab_count|default:"06" }}</span>#}
+{#        </div>#}
+{##}
+{#                <div class="mt-10 pt-6 border-t border-slate-800">#}
+{#                    <div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest">#}
+{#                        <span class="text-slate-500">System Load</span>#}
+{#                        <span class="text-emerald-500">12%</span>#}
+{#                    </div>#}
+{#                    <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">#}
+{#                        <div class="bg-emerald-500 h-full w-[12%]"></div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#        </div>#}
+{#    </div>#}
+{#</main>#}
+{##}
+{#</body>#}
+{#</html>#}
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Lab Guard | Secure Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #061626; color: #f8fafc; }
+        .sidebar-item { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 12px; margin: 4px 12px; color: #94a3b8; }
+        .sidebar-item:hover { background: rgba(16, 185, 129, 0.1); color: #10b981; transform: translateX(5px); }
+        .sidebar-item.active { background: #10b981; color: white; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
+
+        .glass-card { background: rgba(11, 34, 56, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(16, 185, 129, 0.1); }
+        .gradient-text { background: linear-gradient(90deg, #10b981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #112240; border-radius: 10px; }
+
+        .pulse-emerald { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+<aside class="w-72 bg-[#0a192f] border-r border-emerald-900/30 flex flex-col animate__animated animate__fadeInLeft">
+    <div class="p-8 text-2xl font-bold tracking-tight">
+        <span class="gradient-text"><i class="fas fa-shield-halved mr-2"></i>AI LAB GUARD</span>
+    </div>
+
+    <div class="flex-1 overflow-y-auto pt-4">
+        <div class="px-6 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Inquiry & View</div>
+        <nav class="space-y-1">
+            <a href="/myapp/admin_home" class="sidebar-item active flex items-center p-3 text-sm"><i class="fas fa-th-large w-6"></i> Command Home</a>
+            <a href="/myapp/admin_view_tutor" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-chalkboard-teacher w-6 text-emerald-500"></i> Tutors</a>
+            <a href="/myapp/admin_view_lab_assistants" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-user-shield w-6 text-emerald-500"></i> Lab Assistants</a>
+            <a href="/myapp/admin_view_student" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-user-graduate w-6 text-emerald-500"></i> Students</a>
+            <a href="/myapp/admin_view_course" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-graduation-cap w-6 text-emerald-500"></i> Courses</a>
+            <a href="/myapp/admin_view_dept" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-building w-6 text-emerald-500"></i> Departments</a>
+            <a href="/myapp/admin_view_lab" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-flask w-6 text-emerald-500"></i> Labs</a>
+            <a href="/myapp/admin_view_sub" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-book w-6 text-emerald-500"></i> Subjects</a>
+            <a href="/myapp/admin_view_scheduled_lab" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-calendar-alt w-6 text-emerald-500"></i> Lab Schedules</a>
+            <a href="/myapp/admin_view_tutor_per" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-star w-6 text-emerald-500"></i> Tutor Performance</a>
+        </nav>
+
+        <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Allocations</div>
+        <nav class="space-y-1">
+            <a href="/myapp/admin_view_allocated_labs" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-network-wired w-6 text-emerald-500"></i> Allocated Labs</a>
+            <a href="/myapp/admin_view_allocated_sub" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-book-reader w-6 text-emerald-500"></i> Allocated Subjects</a>
+        </nav>
+
+        <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Registration</div>
+        <nav class="space-y-1">
+            <a href="/myapp/admin_add_tutor_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-plus-square w-6"></i> Add Tutor</a>
+            <a href="/myapp/admin_add_lab_assistants_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-plus-square w-6"></i> Add Lab Assistants</a>
+            <a href="/myapp/admin_add_student_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-user-plus w-6"></i> Add Student</a>
+            <a href="/myapp/admin_add_sub_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-file-medical w-6"></i> Add Subject</a>
+            <a href="/myapp/admin_add_course_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-folder-plus w-6"></i> Add Course</a>
+            <a href="/myapp/admin_add_dept_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-university w-6"></i> Add Department</a>
+            <a href="/myapp/admin_add_lab_get" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-vial w-6"></i> Add Lab</a>
+        </nav>
+
+        <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Control & Logic</div>
+        <nav class="space-y-1">
+            <a href="/myapp/admin_allocate_lab_get" class="sidebar-item flex items-center p-3 text-sm border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-bold"><i class="fas fa-tasks w-6"></i> Allocate Lab</a>
+            <a href="/myapp/admin_assign_sub_get" class="sidebar-item flex items-center p-3 text-sm border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-bold"><i class="fas fa-tags w-6"></i> Assign Subjects</a>
+            <a href="/myapp/admin_schedule_lab_get" class="sidebar-item flex items-center p-3 text-sm border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-bold"><i class="fas fa-clock w-6"></i> Schedule Lab</a>
+        </nav>
+
+        <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">System Maintenance</div>
+        <nav class="space-y-1 pb-10">
+            <a href="/myapp/view_app_logs" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-terminal w-6 text-emerald-500"></i> App Activity Logs</a>
+            <a href="/myapp/view_file_logs" class="sidebar-item flex items-center p-3 text-sm"><i class="fas fa-file-code w-6 text-emerald-500"></i> System File Logs</a>
+        </nav>
+    </div>
+</aside>
+
+<main class="flex-1 flex flex-col bg-[#061626] overflow-y-auto">
+<div id="alert-banner" class="hidden fixed top-5 right-5 z-50 animate-bounce">
+    <div class="bg-red-600 text-white px-6 py-4 rounded-2xl shadow-2xl border-2 border-red-400 flex items-center gap-4">
+        <div class="bg-white/20 p-2 rounded-full">
+            <i class="fas fa-exclamation-triangle text-xl"></i>
+        </div>
+        <div>
+            <p class="font-bold">Security Breach!</p>
+            <p class="text-xs">Restricted App Access Detected</p>
+        </div>
+        <button onclick="document.getElementById('alert-banner').classList.add('hidden')" class="ml-4 hover:text-slate-300">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+</div>
+    <header class="h-20 glass-card flex items-center justify-between px-10 z-10 sticky top-0 border-b border-emerald-900/30">
+        <h2 class="text-xl font-semibold text-emerald-50">Admin Control Center</h2>
+        <div x-data="{ open: false }" class="relative">
+            <button @click="open = !open" @click.away="open = false" class="flex items-center gap-4 group focus:outline-none">
+                <div class="text-right hidden md:block">
+                    <p class="text-[10px] text-emerald-500 font-mono tracking-tighter uppercase font-bold">AI Status: Optimal</p>
+                    <p class="text-sm font-bold flex items-center gap-2 text-slate-200">
+                        Superuser <i class="fas fa-chevron-down text-[10px] transition-transform" :class="open ? 'rotate-180' : ''"></i>
+                    </p>
+                </div>
+                <div class="h-10 w-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white border border-emerald-400/20 shadow-lg shadow-emerald-900/20 group-hover:bg-emerald-500 transition-all">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+            </button>
+            <div x-show="open" x-transition x-cloak class="absolute right-0 mt-3 w-56 glass-card rounded-2xl shadow-2xl border border-emerald-500/20 overflow-hidden z-50">
+                <div class="p-2 space-y-1">
+                    <a href="/myapp/admin_view_profile" class="flex items-center gap-3 p-3 text-sm text-slate-300 hover:bg-emerald-500/10 hover:text-emerald-400 rounded-lg transition-colors">
+                        <i class="fas fa-user-edit w-5 text-emerald-500"></i> View Profile
+                    </a>
+                    <a href="/myapp/admin_change_password" class="flex items-center gap-3 p-3 text-sm text-slate-300 hover:bg-emerald-500/10 hover:text-emerald-400 rounded-lg transition-colors">
+                        <i class="fas fa-key w-5 text-emerald-500"></i> Change Password
+                    </a>
+                    <div class="border-t border-emerald-900/30 my-1"></div>
+                    <a href="/myapp/logout/" class="flex items-center gap-3 p-3 text-sm text-red-400 hover:bg-red-500/10 rounded-lg transition-colors">
+                        <i class="fas fa-sign-out-alt w-5"></i> Logout Session
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10 animate__animated animate__fadeIn">
+            <div class="lg:col-span-3 glass-card rounded-3xl p-8 border border-emerald-500/10">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-emerald-50">System Monitoring Hub</h3>
+                        <p class="text-xs text-slate-500">Infrastructure & Academic Oversight</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-emerald-500 pulse-emerald"></div>
+                        <span class="text-[10px] text-emerald-500 font-mono font-bold uppercase">Network Online</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-6 bg-slate-900/40 rounded-2xl border border-slate-800 flex items-center gap-6">
+    <div class="h-12 w-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+        <i class="fas fa-calendar-alt text-xl"></i>
+    </div>
+    <div class="flex-1">
+        <p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Global Session</p>
+
+        {% if is_live %}
+            <p class="text-lg font-semibold text-slate-200">
+                {{ display_session.course.course_name|default:"General Lab Session" }}
+                <span class="text-sm text-emerald-400 font-normal ml-2">
+                    {% if display_session.semester == '1' or display_session.semester == '2' %}(1st Year)
+                    {% elif display_session.semester == '3' or display_session.semester == '4' %}(2nd Year)
+                    {% elif display_session.semester == '5' or display_session.semester == '6' %}(3rd Year)
+                    {% endif %}
+                </span>
+            </p>
+            <p class="text-xs text-emerald-500/80 flex items-center gap-2 mt-1">
+                <i class="fas fa-door-open text-[10px]"></i> {{ display_session.lab.name }}
+                <span class="text-slate-600">|</span>
+                <i class="fas fa-clock text-[10px]"></i> {{ display_session.from_hour }} - {{ display_session.to_hour }}
+            </p>
+        {% elif display_session %}
+            <p class="text-lg font-semibold text-amber-400">Next Session: {{ display_session.course.course_name }}</p>
+            <p class="text-xs text-slate-500 mt-1">Starts at: {{ display_session.from_hour }}</p>
+        {% else %}
+            <p class="text-lg font-semibold text-slate-500 italic">No Active Session</p>
+            <p class="text-xs text-slate-600 mt-1 font-mono uppercase">System Idle</p>
+        {% endif %}
+    </div>
+
+    {% if is_live %}
+        <span class="text-[10px] px-2 py-1 bg-emerald-500/10 text-emerald-500 rounded border border-emerald-500/20">LIVE</span>
+    {% else %}
+        <span class="text-[10px] px-2 py-1 bg-slate-500/10 text-slate-500 rounded border border-slate-500/20">OFFLINE</span>
+    {% endif %}
+</div>
+
+                    <div class="p-6 bg-emerald-500/5 rounded-2xl border border-emerald-500/10 flex items-start gap-4">
+                        <i class="fas fa-shield-virus text-emerald-500 mt-1"></i>
+                        <div>
+                            <h4 class="text-sm font-bold text-emerald-400">Security Alert Status</h4>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                                Currently monitoring <b>{{ system_count }}</b> terminals. Any restricted app access or file modifications will be flagged below.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 animate__animated animate__fadeInUp">
+
+            <div class="lg:col-span-2 glass-card rounded-3xl overflow-hidden flex flex-col border border-red-500/20">
+                <div class="p-6 border-b border-red-900/30 flex justify-between items-center bg-red-500/5">
+                    <h3 class="font-bold text-red-100 flex items-center gap-2">
+                        <i class="fas fa-exclamation-triangle text-red-500 animate-pulse"></i> Critical Security Alerts
+                    </h3>
+                    <span class="text-[10px] text-red-400 font-mono font-bold uppercase px-2 py-1 bg-red-500/10 rounded">Live Security Feed</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-[#0a192f] text-[10px] uppercase tracking-widest text-slate-500 font-bold">
+                            <tr>
+                                <th class="p-4">Entity & Source</th>
+                                <th class="p-4">Process / File Path</th>
+                                <th class="p-4">Alert Type</th>
+                                <th class="p-4">Time</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm">
+    {% for alert in critical_alerts %}
+    <tr class="hover:bg-red-500/5 border-b border-red-900/10 transition-colors">
+        <td class="p-4">
+            <div class="font-semibold text-slate-200">{{ alert.STUDENT.name }}</div>
+            <div class="text-[10px] text-slate-500 uppercase mt-1">
+                {% if alert.app_name %}
+                    <i class="fas fa-desktop text-blue-400 mr-1"></i> App Monitor
+                {% else %}
+                    <i class="fas fa-file-code text-orange-400 mr-1"></i> File Guard
+                {% endif %}
+                 • PC: {{ alert.SYSTEM.name }}
+            </div>
+        </td>
+        <td class="p-4">
+    <span class="text-red-400 font-mono text-[11px] break-all">
+        {% if alert.app_name %}
+            {{ alert.app_name }}
+        {% else %}
+            {{ alert.filename }}
+        {% endif %}
+    </span>
+</td>
+
+        <td class="p-4">
+            <span class="px-2 py-1 rounded bg-red-500/20 text-red-500 text-[10px] font-bold border border-red-500/30">
+                {% if alert.app_name %}
+                    Risk: {{ alert.risk_score }}
+                {% else %}
+                    {{ alert.operation }}
+                {% endif %}
+            </span>
+        </td>
+
+        <td class="p-4 text-slate-500 text-[11px]">{{ alert.time }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4" class="p-16 text-center text-slate-500 italic">
+            No critical security threats detected.
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+
+    <div class="glass-card rounded-3xl p-6 border border-emerald-500/10 overflow-hidden">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xs font-bold text-slate-300 uppercase tracking-widest">Lab Availability</h3>
+            <span class="text-[9px] text-emerald-500 font-mono animate-pulse">Live</span>
+        </div>
+
+        <div class="space-y-4">
+            {% for item in lab_status_data %}
+            <div class="p-4 rounded-2xl border transition-all duration-300 {% if item.is_occupied %}border-orange-500/20 bg-orange-500/5{% else %}border-emerald-500/20 bg-emerald-500/5{% endif %}">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center {% if item.is_occupied %}bg-orange-500/10 text-orange-500{% else %}bg-emerald-500/10 text-emerald-500{% endif %}">
+                            <i class="fas fa-microchip text-xs"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-black text-slate-200 uppercase tracking-tight">{{ item.lab_name }}</p>
+                            <p class="text-[9px] font-bold mt-0.5 {% if item.is_occupied %}text-orange-400{% else %}text-emerald-400{% endif %}">
+                                {% if item.is_occupied %}
+                                    <i class="fas fa-lock text-[8px] mr-1"></i> BUSY
+                                {% else %}
+                                    <i class="fas fa-check-circle text-[8px] mr-1"></i> AVAILABLE
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+
+                    {% if item.is_occupied %}
+                    <div class="text-right">
+                        <span class="text-[8px] font-bold text-slate-500 block uppercase">Ends at</span>
+                        <span class="text-[10px] font-mono text-orange-400 font-bold">{{ item.session.to_hour }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% if item.is_occupied %}
+                <div class="mt-3 pt-3 border-t border-orange-500/10">
+                    <p class="text-[10px] text-slate-400 font-bold truncate">
+                        <i class="fas fa-book-open mr-1 text-orange-500/50"></i> {{ item.session.SUBJECT.subject }}
+                    </p>
+                    <p class="text-[9px] text-slate-500 mt-1">
+                        <i class="fas fa-user-tie mr-1"></i> Prof. {{ item.session.TUTOR.name }}
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p class="text-center text-slate-500 text-xs py-4 italic">No labs registered.</p>
+            {% endfor %}
+        </div>
+
+        <a href="/myapp/admin_view_scheduled_lab" class="block text-center mt-6 p-3 bg-emerald-500/10 hover:bg-emerald-500/20 text-[10px] font-bold text-emerald-400 rounded-xl transition-all border border-emerald-500/20 uppercase tracking-widest">
+            Full Schedule Matrix
+        </a>
+    </div>
+
+    <div class="glass-card rounded-3xl p-6 border border-slate-800 bg-slate-900/20">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+            <span class="flex items-center gap-2"><i class="fas fa-server text-[10px]"></i> Total Terminals</span>
+            <span class="font-bold text-slate-200 text-lg">{{ system_count }}</span>
+        </div>
+    </div>
+
+</div>
+
+        </div>
+    </div>
+</main>
+
+<script>
+    // 1. പഴയ അലേർട്ടുകളുടെ എണ്ണം ലോക്കൽ സ്റ്റോറേജിൽ നിന്ന് എടുക്കുന്നു (റീലോഡ് ചെയ്താലും നഷ്ടപ്പെടില്ല)
+    let previousAlertCount = localStorage.getItem('last_alert_count') || 0;
+    let currentAlertCount = {{ critical_alerts|length }};
+
+    function checkNewAlerts() {
+        // 2. പുതിയ അലേർട്ടുകൾ വന്നിട്ടുണ്ടെങ്കിൽ മാത്രം ബാനർ കാണിക്കുന്നു
+        if (currentAlertCount > previousAlertCount) {
+            const banner = document.getElementById('alert-banner');
+            if (banner) {
+                banner.classList.remove('hidden');
+
+                // ഒരു അലേർട്ട് സൗണ്ട് പ്ലേ ചെയ്യുന്നു
+                let audio = new Audio('https://www.soundjay.com/buttons/beep-01a.mp3');
+                audio.play().catch(e => console.log("Audio play deferred by browser"));
+            }
+        }
+        // 3. ഇപ്പോഴത്തെ എണ്ണം സ്റ്റോറേജിൽ സേവ് ചെയ്യുന്നു
+        localStorage.setItem('last_alert_count', currentAlertCount);
+    }
+
+    // 4. ഷെഡ്യൂൾ ഉണ്ടെങ്കിൽ മാത്രം പേജ് ഓരോ 15 സെക്കൻഡിലും റിഫ്രഷ് ചെയ്യുന്നു
+    {% if is_live %}
+    setInterval(function() {
+        location.reload();
+    }, 15000);
+    {% endif %}
+
+    // പേജ് ലോഡ് ആകുമ്പോൾ അലേർട്ട് ഉണ്ടോ എന്ന് നോക്കുന്നു
+    window.onload = checkNewAlerts;
+</script>
+</body>
+
+
+</html>

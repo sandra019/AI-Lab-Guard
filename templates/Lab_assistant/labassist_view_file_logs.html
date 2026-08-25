@@ -1,0 +1,350 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>File Registry | AI LAB GUARD</title>#}
+{#    <script src="https://cdn.tailwindcss.com"></script>#}
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">#}
+{#    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">#}
+{#    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">#}
+{##}
+{#    <style>#}
+{#        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; color: #1e293b; margin: 0; display: flex; height: 100vh; overflow: hidden; }#}
+{#        .personnel-content { flex: 1; overflow-y: auto; padding: 2.5rem; min-width: 0; }#}
+{#        .glass-card { background: white; border: 1px solid #e2e8f0; box-shadow: 0 4px 25px -5px rgba(0, 0, 0, 0.05); }#}
+{#        .custom-table thead th { background: #f8fafc !important; color: #0f766e !important; font-size: 10px !important; text-transform: uppercase; letter-spacing: 0.1em; padding: 1rem !important; border-bottom: 2px solid #f1f5f9 !important; }#}
+{#        .custom-table tbody td { padding: 0.75rem 1rem !important; border-bottom: 1px solid #f1f5f9 !important; font-size: 13px; color: #475569; vertical-align: middle; }#}
+{#        .op-badge { font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 4px; text-transform: uppercase; border: 1px solid transparent; }#}
+{#        .op-created { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }#}
+{#        .op-deleted { background: #fef2f2; color: #991b1b; border-color: #fecaca; }#}
+{#        .dataTables_filter input { border: 1px solid #e2e8f0 !important; border-radius: 12px !important; padding: 8px 16px !important; width: 280px; outline: none; }#}
+{#    </style>#}
+{#</head>#}
+{#<body id="Layout_Wrapper_ID">#}
+{##}
+{#    {% include 'Lab_assistant/lab_sidebar.html' %}#}
+{##}
+{#    <main class="personnel-content">#}
+{#        <div class="max-w-[1600px] mx-auto">#}
+{#            <div class="mb-8">#}
+{#                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">#}
+{#                    <div>#}
+{#                        <h1 class="text-3xl font-bold tracking-tight text-slate-900">File <span class="text-rose-600">Events</span></h1>#}
+{#                        <p class="text-slate-400 text-[10px] font-mono uppercase tracking-[0.3em] mt-1">FileSystem Integrity Stream: Assistant Terminal</p>#}
+{#                    </div>#}
+{#                    <div class="flex items-center gap-3">#}
+{#                        <a href="javascript:history.back()" class="bg-white border border-slate-200 px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all flex items-center gap-2 shadow-sm">#}
+{#                            <i class="fas fa-undo-alt"></i> RETURN#}
+{#                        </a>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#            <div class="glass-card rounded-[1.5rem] overflow-hidden border-t-4 border-rose-500">#}
+{#                <div class="p-6">#}
+{#                    <div class="table-responsive overflow-x-auto">#}
+{#                        <table id="fileLogsTable" class="table custom-table w-full">#}
+{#                            <thead>#}
+{#                                <tr>#}
+{#                                    <th>#</th>#}
+{#                                    <th>Timestamp</th>#}
+{#                                    <th>Student</th>#}
+{#                                    <th>File Specification</th>#}
+{#                                    <th>Node ID</th>#}
+{#                                    <th>Action</th>#}
+{#                                </tr>#}
+{#                            </thead>#}
+{#                            <tbody>#}
+{#                                {% for log in file_logs %}#}
+{#                                <tr class="hover:bg-slate-50/50 transition-colors">#}
+{#                                    <td class="font-mono text-slate-300 text-[11px]">#{{ forloop.counter }}</td>#}
+{#                                    <td>#}
+{#                                        <div class="flex flex-col">#}
+{#                                            <span class="font-bold text-slate-700">{{ log.date }}</span>#}
+{#                                            <span class="text-[11px] text-slate-400 font-mono">{{ log.time }}</span>#}
+{#                                        </div>#}
+{#                                    </td>#}
+{#                                    <td><span class="font-bold text-slate-800">{{ log.STUDENT.name }}</span></td>#}
+{#                                    <td class="font-mono text-[12px] text-emerald-700 font-bold max-w-[200px] truncate">{{ log.filename }}</td>#}
+{#                                    <td><span class="text-[11px] font-mono text-slate-400">{{ log.SYSTEM.macaddress }}</span></td>#}
+{#                                    <td>#}
+{#                                        {% if log.operation == "DELETED" %}#}
+{#                                            <span class="op-badge op-deleted">DELETED</span>#}
+{#                                        {% elif log.operation == "CREATED" %}#}
+{#                                            <span class="op-badge op-created">CREATED</span>#}
+{#                                        {% else %}#}
+{#                                            <span class="op-badge bg-blue-50 text-blue-600 border-blue-100">{{ log.operation }}</span>#}
+{#                                        {% endif %}#}
+{#                                    </td>#}
+{#                                </tr>#}
+{#                                {% endfor %}#}
+{#                            </tbody>#}
+{#                        </table>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </main>#}
+{##}
+{#    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#    <script>#}
+{#        $(document).ready(function () {#}
+{#            $('#fileLogsTable').DataTable({#}
+{#                "pageLength": 10,#}
+{#                "language": { "search": "", "searchPlaceholder": "Filter file events..." },#}
+{#                "dom": '<"flex justify-between items-center mb-6"f>rt<"flex justify-between items-center mt-6"ip>'#}
+{#            });#}
+{#        });#}
+{#    </script>#}
+{#</body>#}
+{#</html>#}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personnel Directory | File Logs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar-item { transition: all 0.2s ease; border-radius: 12px; margin: 4px 12px; color: #94a3b8; }
+        .sidebar-item:hover { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .gradient-text { background: linear-gradient(90deg, #10b981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .personnel-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2.5rem;
+            min-width: 0;
+        }
+
+        .glass-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .custom-table thead th {
+            background: #f8fafc !important;
+            color: #0f766e !important;
+            font-size: 10px !important;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 1rem !important;
+            border-bottom: 2px solid #f1f5f9 !important;
+            white-space: nowrap;
+        }
+
+        .custom-table tbody td {
+            padding: 0.75rem 1rem !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+            font-size: 13px;
+            color: #475569;
+            vertical-align: middle;
+        }
+
+        .badge-course {
+            background: #f1f5f9;
+            color: #0f766e;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        /* Checkbox Custom Styling */
+        .log-checkbox, #selectAll {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #10b981;
+        }
+
+        .dataTables_filter input {
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            padding: 8px 16px !important;
+            background: white !important;
+            outline: none;
+            width: 280px;
+        }
+
+        .dataTables_filter input:focus {
+            border-color: #10b981 !important;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+        }
+
+        .page-item.active .page-link {
+            background-color: #10b981 !important;
+            border-color: #10b981 !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body id="Layout_Wrapper_ID">
+
+    {% include 'Lab_assistant/lab_sidebar.html' %}
+
+    <main id="Personnel_Content_ID" class="personnel-content">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="mb-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h1 class="text-3xl font-bold tracking-tight text-slate-900">File <span class="text-emerald-600">Activity</span></h1>
+                        <p class="text-slate-400 text-[10px] font-mono uppercase tracking-[0.3em] mt-1">Authorized Access: Lab Assistant Terminal</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button type="button" id="deleteBtn" class="hidden bg-rose-50 border border-rose-200 px-4 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-100 transition-all items-center gap-2 shadow-sm">
+                            <i class="fas fa-trash-alt"></i> DELETE SELECTED (<span id="selectedCount">0</span>)
+                        </button>
+
+                        <button onclick="window.location.reload()" class="bg-white border border-slate-200 px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all flex items-center gap-2 shadow-sm">
+                            <i class="fas fa-rotate"></i> REFRESH LOGS
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-[1.5rem] overflow-hidden">
+                <div class="p-6">
+                    <div class="table-responsive overflow-x-auto">
+                        <form id="deleteForm" action="/myapp/delete_file_logs" method="post">
+                            {% csrf_token %}
+                            <table id="registrationTable" class="table custom-table w-full">
+                                <thead>
+                                    <tr>
+                                        <th width="30px" class="no-sort">
+                                            <input type="checkbox" id="selectAll">
+                                        </th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Student Name</th>
+                                        <th>System Node</th>
+                                        <th>File Specification</th>
+                                        <th>Operation</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in file_logs %}
+                                    <tr class="hover:bg-slate-50/50 transition-colors">
+                                        <td>
+                                            <input type="checkbox" name="log_ids" value="{{ i.id }}" class="log-checkbox">
+                                        </td>
+                                        <td><span class="text-slate-500 text-[12px]">{{ i.date }}</span></td>
+                                        <td><span class="font-mono text-emerald-600 font-bold">{{ i.time }}</span></td>
+                                        <td><span class="font-bold text-slate-800 uppercase">{{ i.STUDENT.name }}</span></td>
+                                        <td><span class="badge-course">{{ i.SYSTEM.macaddress }}</span></td>
+                                        <td>
+                                            <div class="flex items-center gap-2">
+                                                <i class="far fa-file-code text-emerald-500 text-[10px]"></i>
+                                                <span class="font-bold text-slate-700">{{ i.filename }}</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            {% if i.operation == "DELETED" %}
+                                                <span class="text-rose-600 font-bold uppercase text-[11px]"><i class="fas fa-trash-alt mr-1"></i> {{ i.operation }}</span>
+                                            {% else %}
+                                                <span class="text-emerald-600 font-bold uppercase text-[11px]"><i class="fas fa-plus-circle mr-1"></i> {{ i.operation }}</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between px-2 text-[9px] text-slate-400 font-mono tracking-widest uppercase">
+                <span>Query Result: {{ file_logs|length }} File Events Recorded</span>
+                <span class="flex items-center gap-2">
+                    <i class="fas fa-circle text-[6px] text-emerald-500"></i>
+                    Status: Secure Uplink
+                </span>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // DataTable Initialization
+            const table = $('#registrationTable').DataTable({
+                "pageLength": 10,
+                "columnDefs": [
+                    { "orderable": false, "targets": 0 } // Disable sorting on checkbox column
+                ],
+                "language": {
+                    "search": "",
+                    "searchPlaceholder": "Filter logs...",
+                    "paginate": {
+                        "previous": "<i class='fas fa-chevron-left'></i>",
+                        "next": "<i class='fas fa-chevron-right'></i>"
+                    }
+                },
+                "dom": '<"flex justify-between items-center mb-6"f>rt<"flex justify-between items-center mt-6"ip>'
+            });
+
+            // Master Checkbox Logic (Select All)
+            $('#selectAll').on('click', function() {
+                // Get all rows from the table, not just current page
+                const rows = table.rows({ 'search': 'applied' }).nodes();
+                $('input[type="checkbox"]', rows).prop('checked', this.checked);
+                updateDeleteButton();
+            });
+
+            // Individual Checkbox Logic
+            $('#registrationTable tbody').on('change', '.log-checkbox', function() {
+                // If checkbox is not checked
+                if(!this.checked){
+                   var el = $('#selectAll').get(0);
+                   if(el && el.checked && ('indeterminate' in el)){
+                      el.indeterminate = true;
+                   }
+                }
+                updateDeleteButton();
+            });
+
+            // Visibility of Delete Button
+            function updateDeleteButton() {
+                const checkedCount = $('.log-checkbox:checked').length;
+                if (checkedCount > 0) {
+                    $('#deleteBtn').removeClass('hidden').addClass('flex animate__animated animate__fadeIn');
+                    $('#selectedCount').text(checkedCount);
+                } else {
+                    $('#deleteBtn').addClass('hidden').removeClass('flex');
+                    $('#selectAll').prop('checked', false).prop('indeterminate', false);
+                }
+            }
+
+            // Confirm & Submit Delete
+            $('#deleteBtn').on('click', function() {
+                if (confirm('Are you sure you want to delete ' + $('.log-checkbox:checked').length + ' selected logs?')) {
+                    $('#deleteForm').submit();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

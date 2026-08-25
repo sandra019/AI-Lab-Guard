@@ -1,0 +1,355 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Allocate system</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#  <div class="container">#}
+{#    <h2 class="mb-4">Allocate system</h2>#}
+{#    <form action="/myapp/labassist_alloc_systtostu_post" method="post">#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label class="col-sm-4">Lab assistant</label>#}
+{#            <div class="col-sm-8">#}
+{#                <select name="fname" id="fname" class="form-control" required>#}
+{#                    <option value="">---Select lab-assistant---</option>#}
+{#                    {% for i in data %}#}
+{#                        <option value="{{ i.id }}">{{ i.name }}</option>#}
+{#                    {% endfor %}#}
+{#                </select>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{##}
+{#    <div class="row mb-3">#}
+{#        <label class="col-sm-4">Student</label>#}
+{#            <div class="col-sm-8">#}
+{#                <select name="fname" id="fname" class="form-control" required>#}
+{#                    <option value="">---Select student---</option>#}
+{#                    {% for i in dat %}#}
+{#                        <option value="{{ i.id }}">{{ i.name }}</option>#}
+{#                    {% endfor %}#}
+{#                </select>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#  <div class="row mb-3">#}
+{#        <label class="col-sm-4">System</label>#}
+{#            <div class="col-sm-8">#}
+{#                <select name="sys_name" id="sys_name" class="form-control" required>#}
+{#                    <option value="">---Select system---</option>#}
+{#                    {% for i in da %}#}
+{#                        <option value="{{ i.id }}">{{ i.name }}</option>#}
+{#                    {% endfor %}#}
+{#                </select>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <button type="submit" class="btn btn-primary">Allocate</button>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Allocate System | Resource Link</title>#}
+{#    <script src="https://cdn.tailwindcss.com"></script>#}
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">#}
+{#    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">#}
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>#}
+{##}
+{#    <style>#}
+{#        body {#}
+{#            font-family: 'Plus Jakarta Sans', sans-serif;#}
+{#            background: #f8fafc;#}
+{#            color: #1e293b;#}
+{#            min-height: 100vh;#}
+{#        }#}
+{##}
+{#        .form-card {#}
+{#            background: white;#}
+{#            border: 1px solid #e2e8f0;#}
+{#            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);#}
+{#        }#}
+{##}
+{#        .input-group-label {#}
+{#            font-size: 11px;#}
+{#            text-transform: uppercase;#}
+{#            letter-spacing: 0.1em;#}
+{#            color: #64748b;#}
+{#            font-weight: 700;#}
+{#            margin-bottom: 0.5rem;#}
+{#            display: block;#}
+{#        }#}
+{##}
+{#        .styled-select {#}
+{#            background-color: #f8fafc;#}
+{#            border: 1px solid #e2e8f0;#}
+{#            border-radius: 12px;#}
+{#            padding: 0.75rem 1rem;#}
+{#            width: 100%;#}
+{#            font-size: 14px;#}
+{#            color: #1e293b;#}
+{#            transition: all 0.2s;#}
+{#            appearance: none;#}
+{#            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");#}
+{#            background-repeat: no-repeat;#}
+{#            background-position: right 1rem center;#}
+{#            background-size: 1em;#}
+{#        }#}
+{##}
+{#        .styled-select:focus {#}
+{#            outline: none;#}
+{#            border-color: #10b981;#}
+{#            background-color: white;#}
+{#            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);#}
+{#        }#}
+{##}
+{#        .step-dot {#}
+{#            width: 8px;#}
+{#            height: 8px;#}
+{#            border-radius: 50%;#}
+{#            background: #e2e8f0;#}
+{#        }#}
+{##}
+{#        .step-dot.active {#}
+{#            background: #10b981;#}
+{#            box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);#}
+{#        }#}
+{#    </style>#}
+{#</head>#}
+{#<body class="p-8 flex items-center justify-center">#}
+{#    <div class="max-w-2xl w-full">#}
+{##}
+{#        <div class="form-card rounded-[2.5rem] p-10 animate__animated animate__zoomIn">#}
+{##}
+{#            <form action="/myapp/labassist_alloc_systtostu_get" method="get" class="mb-8 pb-6 border-b border-dashed border-slate-100">#}
+{#                <label class="input-group-label">#}
+{#                    <i class="fas fa-calendar-check mr-2 text-emerald-500"></i>Step 1: Select Active Session#}
+{#                </label>#}
+{#                <select name="sch_id" class="styled-select" onchange="this.form.submit()" required>#}
+{#                    <option value="" disabled selected>Select schedule to filter students...</option>#}
+{#                    {% for s in schedules %}#}
+{#                        <option value="{{ s.id }}" {% if selected_sch == s.id|stringformat:"s" %}selected{% endif %}>#}
+{#                            {{ s.COURSE.course_name }} (Sem {{ s.semester }}) — {{ s.from_hour }} to {{ s.to_hour }}#}
+{#                        </option>#}
+{#                    {% endfor %}#}
+{#                </select>#}
+{#                {% if not selected_sch %}#}
+{#                <p class="text-[10px] text-amber-600 mt-2 font-bold italic">* Please select a schedule to unlock Student & System list.</p>#}
+{#                {% endif %}#}
+{#            </form>#}
+{##}
+{#            <form action="/myapp/labassist_alloc_systtostu_post" method="post">#}
+{#                {% csrf_token %}#}
+{##}
+{#                <input type="hidden" name="schedule_id" value="{{ selected_sch }}">#}
+{##}
+{#                <div class="space-y-6">#}
+{#                    <div>#}
+{#                        <label class="input-group-label">#}
+{#                            <i class="fas fa-user-grad mr-2 text-emerald-500"></i>Step 2: Student (From Selected Batch)#}
+{#                        </label>#}
+{#                        <select name="student_id" class="styled-select" required {% if not selected_sch %}disabled{% endif %}>#}
+{#                            <option value="" disabled selected>Choose student...</option>#}
+{#                            {% for i in dat %}#}
+{#                                <option value="{{ i.id }}">{{ i.name }}</option>#}
+{#                            {% endfor %}#}
+{#                        </select>#}
+{#                    </div>#}
+{##}
+{#                    <div>#}
+{#                        <label class="input-group-label">#}
+{#                            <i class="fas fa-desktop mr-2 text-emerald-500"></i>Step 3: Assign System (Available PCs)#}
+{#                        </label>#}
+{#                        <select name="sys_name" class="styled-select" required {% if not selected_sch %}disabled{% endif %}>#}
+{#                            <option value="" disabled selected>Choose PC...</option>#}
+{#                            {% for i in da %}#}
+{#                                <option value="{{ i.id }}">{{ i.name }}</option>#}
+{#                            {% endfor %}#}
+{#                        </select>#}
+{#                    </div>#}
+{#                </div>#}
+{##}
+{#                <div class="mt-12 flex flex-col gap-4">#}
+{#                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-2xl shadow-xl transition-all flex items-center justify-center gap-3 {% if not selected_sch %}opacity-50 cursor-not-allowed{% endif %}" {% if not selected_sch %}disabled{% endif %}>#}
+{#                        <i class="fas fa-link"></i> Finalize Allocation#}
+{#                    </button>#}
+{#                    <a href="/myapp/labassist_home" class="text-center text-xs font-bold text-slate-400 hover:text-emerald-600 transition-colors uppercase tracking-widest">#}
+{#                        Cancel and return#}
+{#                    </a>#}
+{#                </div>#}
+{#            </form>#}
+{#        </div>#}
+{#    </div>#}
+{#</body>#}
+{#</html>#}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allocate System | Resource Link</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-group-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #64748b;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .styled-select {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            width: 100%;
+            font-size: 14px;
+            color: #1e293b;
+            transition: all 0.2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+
+        .styled-select:focus {
+            outline: none;
+            border-color: #10b981;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .step-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e2e8f0;
+        }
+
+        .step-dot.active {
+            background: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+        }
+    </style>
+</head>
+<body class="p-8 flex items-center justify-center">
+    <div class="max-w-2xl w-full">
+
+        <div class="mb-8 text-center animate__animated animate__fadeInDown">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl mb-4 shadow-sm">
+                <i class="fas fa-desktop text-2xl"></i>
+            </div>
+            <h1 class="text-3xl font-bold text-slate-900 tracking-tight">Workstation Allocation</h1>
+            <p class="text-slate-500 mt-2 font-medium">Assign students to specific laboratory systems</p>
+
+            <div class="flex justify-center gap-2 mt-4">
+                <div class="step-dot active"></div>
+                <div class="step-dot {% if selected_sch %}active{% endif %}"></div>
+                <div class="step-dot {% if selected_sch %}active{% endif %}"></div>
+            </div>
+        </div>
+
+        <div class="form-card rounded-[2.5rem] p-10 animate__animated animate__zoomIn">
+
+            <form action="/myapp/labassist_alloc_systtostu_get" method="get" class="mb-8 pb-6 border-b border-dashed border-slate-100">
+                <label class="input-group-label">
+                    <i class="fas fa-calendar-check mr-2 text-emerald-500"></i>Step 1: Select Active Session
+                </label>
+                <select name="sch_id" class="styled-select" onchange="this.form.submit()" required>
+    <option value="" disabled selected>Select schedule to filter students...</option>
+    {% for s in schedules %}
+        <option value="{{ s.id }}" {% if selected_sch == s.id|stringformat:"s" %}selected{% endif %}>
+            {{ s.COURSE.course_name }}
+            ({% with sem=s.semester|add:0 %}
+                {% if sem <= 2 %}1st Year{% elif sem <= 4 %}2nd Year{% elif sem <= 6 %}3rd Year{% else %}Final Year{% endif %}
+            {% endwith %})
+            — {{ s.from_hour }} to {{ s.to_hour }}
+        </option>
+    {% endfor %}
+</select>
+                {% if not selected_sch %}
+                <p class="text-[10px] text-amber-600 mt-2 font-bold italic">* Please select a schedule to unlock Student & System list.</p>
+                {% endif %}
+            </form>
+
+            <form action="/myapp/labassist_alloc_systtostu_post" method="post">
+                {% csrf_token %}
+
+                <input type="hidden" name="schedule_id" value="{{ selected_sch }}">
+
+                <div class="space-y-6">
+                    <div>
+                        <label class="input-group-label">
+                            <i class="fas fa-user-grad mr-2 text-emerald-500"></i>Step 2: Student (From Selected Batch)
+                        </label>
+                        <select name="student_id" class="styled-select" required {% if not selected_sch %}disabled{% endif %}>
+                            <option value="" disabled selected>Choose student...</option>
+                            {% for i in dat %}
+                                <option value="{{ i.id }}">{{ i.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="input-group-label">
+                            <i class="fas fa-desktop mr-2 text-emerald-500"></i>Step 3: Assign System (Available PCs)
+                        </label>
+                        <select name="sys_name" class="styled-select" required {% if not selected_sch %}disabled{% endif %}>
+                            <option value="" disabled selected>Choose PC...</option>
+                            {% for i in da %}
+                                <option value="{{ i.id }}">{{ i.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-12 flex flex-col gap-4">
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-2xl shadow-xl transition-all flex items-center justify-center gap-3 {% if not selected_sch %}opacity-50 cursor-not-allowed{% endif %}" {% if not selected_sch %}disabled{% endif %}>
+                        <i class="fas fa-link"></i> Finalize Allocation
+                    </button>
+                    <a href="/myapp/labassist_home" class="text-center text-xs font-bold text-slate-400 hover:text-emerald-600 transition-colors uppercase tracking-widest">
+                        Cancel and return
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

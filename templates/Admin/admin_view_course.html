@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Management | System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+        background: #f8fafc;
+        color: #1e293b;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        margin: 0;
+    }
+
+    /* Layout Wrapper */
+    .main-wrapper {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    /* Sidebar Fixes */
+    aside {
+        min-width: 288px; /* w-72 */
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+
+    .sidebar-item {
+        color: #94a3b8;
+        transition: all 0.3s ease;
+        border-radius: 12px;
+        margin: 0 1rem;
+        display: flex;
+        align-items: center;
+        padding: 0.75rem;
+        font-size: 0.875rem;
+        text-decoration: none !important;
+    }
+
+    /* Ithu aanu highlight cheyyunna part */
+    .sidebar-item.active {
+        background: rgba(16, 185, 129, 0.15) !important;
+        color: #10b981 !important;
+        font-weight: 700;
+    }
+
+    .content-area {
+        flex: 1;
+        padding: 2.5rem;
+        overflow-y: auto;
+    }
+
+    .gradient-text {
+        background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Search & Table Styles */
+    .dataTables_wrapper .dataTables_filter { margin-bottom: 25px; float: left !important; }
+    .dataTables_wrapper .dataTables_filter input {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        padding: 8px 16px;
+        border-radius: 12px;
+        width: 300px;
+        outline: none;
+    }
+
+    #registrationTable { border-collapse: separate !important; border-spacing: 0 10px !important; width: 100% !important; }
+
+    .record-row td {
+        background: #ffffff;
+        border-top: 1px solid #e2e8f0 !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        padding: 1.25rem 1.5rem !important;
+    }
+
+    .card-left { border-radius: 14px 0 0 14px !important; border-left: 1px solid #e2e8f0 !important; }
+    .card-right { border-radius: 0 14px 14px 0 !important; border-right: 1px solid #e2e8f0 !important; }
+
+    .action-btn { padding: 7px 14px; border-radius: 8px; font-weight: 700; font-size: 11px; display: inline-flex; align-items: center; gap: 5px; text-decoration: none !important; }
+    .edit-btn { background: #ecfdf5; color: #059669; border: 1px solid #d1fae5; }
+    .delete-btn { background: #fef2f2; color: #dc2626; border: 1px solid #fee2e2; }
+  </style>
+</head>
+<body>
+
+  <div class="main-wrapper">
+    {% include 'Admin/admin_sidebar.html' %}
+
+    <div class="content-area">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">System <span class="text-emerald-600">Courses</span></h1>
+                    <p class="text-slate-400 text-sm font-medium mt-1">Academic registry and department track management.</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="/myapp/admin_home" class="border-2 border-slate-200 text-slate-600 px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:bg-slate-50 transition-all no-underline text-sm">
+                        <i class="fas fa-arrow-left text-xs"></i> BACK
+                    </a>
+
+                    <a href="/myapp/admin_add_course_get" class="bg-slate-900 hover:bg-emerald-600 text-white font-bold px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-lg no-underline text-sm">
+                        <i class="fas fa-plus text-xs"></i> ADD COURSE
+                    </a>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table id="registrationTable" class="table">
+                    <thead>
+                        <tr>
+                            <th class="px-6">Reference</th>
+                            <th class="px-6">Course Track</th>
+                            <th class="px-6 text-center">Duration</th>
+                            <th class="px-6 text-right">Operations</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr class="record-row">
+                            <td class="card-left">
+                                <span class="bg-slate-100 text-slate-500 font-mono text-[9px] px-2.5 py-1 rounded-full border border-slate-200">#0{{ forloop.counter }}</span>
+                            </td>
+                            <td>
+                                <div class="flex flex-col">
+                                    <span class="text-slate-800 font-bold text-base">{{ i.course_name }}</span>
+                                    <span class="text-emerald-600 text-[10px] font-bold uppercase tracking-wider">{{ i.DEPARTMENT.dept_name }}</span>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <span class="text-slate-900 font-extrabold text-sm">{{ i.sem }} Semesters</span>
+                            </td>
+                            <td class="card-right text-right">
+                                <div class="flex justify-end gap-1.5">
+                                    <a href="/myapp/admin_edit_course_get/{{ i.id }}/" class="action-btn edit-btn"><i class="fas fa-edit"></i> Edit</a>
+                                    <a href="/myapp/admin_delete_course_get/{{ i.id }}/" class="action-btn delete-btn" onclick="return confirm('Confirm deletion?')"><i class="fas fa-trash"></i> Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('#registrationTable').DataTable({
+        "dom": '<"top"f>rt<"bottom"ip><"clear">',
+        "pageLength": 10,
+        "language": { "search": "", "searchPlaceholder": "Filter courses..." }
+      });
+    });
+  </script>
+</body>
+</html>

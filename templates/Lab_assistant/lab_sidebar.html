@@ -1,0 +1,60 @@
+<aside id="Sidebar_Container_ID" class="w-72 bg-[#0a192f] border-r border-emerald-900/30 flex flex-col shrink-0 h-screen">
+    <div class="p-8 text-2xl font-bold tracking-tight">
+        <span class="gradient-text"><i class="fas fa-microchip mr-2"></i>LAB ASSISTANT</span>
+    </div>
+
+    <div class="flex-1 overflow-y-auto pt-4">
+
+        <div class="px-6 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Lab Registry</div>
+        <nav class="space-y-1">
+            <a id="Dashboard_Link_ID" href="/myapp/labassist_home" class="sidebar-item flex items-center p-3 text-sm">
+                <i class="fas fa-th-large w-6 text-emerald-500"></i> Dashboard
+            </a>
+            <a href="/myapp/labassist_view_help" class="sidebar-item flex items-center justify-between p-3 text-sm group">
+                <div class="flex items-center">
+                    <i class="fas fa-bell w-6 text-orange-500"></i>
+                    Student Alerts
+                </div>
+            </a>
+            <a href="/myapp/labassist_view_alloc_labs" class="sidebar-item flex items-center p-3 text-sm">
+                <i class="fas fa-door-open w-6 text-emerald-500"></i> My Labs
+            </a>
+            <a href="/myapp/labassist_view_stu_list" class="sidebar-item flex items-center p-3 text-sm">
+                <i class="fas fa-users w-6 text-emerald-500"></i> Students
+            </a>
+            <a href="/myapp/labassist_view_system" class="sidebar-item flex items-center p-3 text-sm">
+                <i class="fas fa-desktop w-6 text-emerald-500"></i> My Systems
+            </a>
+            <a href="/myapp/labassist_view_allocated_sys" class="sidebar-item flex items-center p-3 text-sm">
+                <i class="fas fa-calendar-alt w-6 text-emerald-500"></i> Students and systems
+            </a>
+            <a href="/myapp/labassist_view_scheduled_lab" class="sidebar-item flex items-center p-3 text-sm">
+                <i class="fas fa-calendar-alt w-6 text-emerald-500"></i> Lab Schedules
+            </a>
+        </nav>
+
+        <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Hardware Control</div>
+        <nav class="space-y-1">
+            <a href="/myapp/labassist_add_system_get" class="sidebar-item flex items-center p-3 text-sm border border-emerald-500/20 mx-3">
+                <i class="fas fa-plus-circle w-6 text-emerald-500"></i> Add PC
+            </a>
+            <a href="/myapp/labassist_alloc_systtostu_get" class="sidebar-item flex items-center p-3 text-sm bg-emerald-600/10 text-emerald-500 hover:bg-emerald-600 hover:text-white transition-all mx-3 rounded-xl">
+                <i class="fas fa-network-wired w-6"></i> Allocate System
+            </a>
+        </nav>
+
+        <div class="px-6 mt-8 mb-4 text-[10px] uppercase tracking-widest text-emerald-500/60 font-bold">Terminal Logs</div>
+        <nav class="space-y-1 pb-10">
+            <a id="App_Logs_ID" href="/myapp/labassist_view_app_logs" class="sidebar-item flex items-center p-3 text-sm">
+                <i class="fas fa-microchip w-6 text-emerald-500"></i> App Logs
+            </a>
+            <a id="File_Logs_ID" href="/myapp/labassist_view_file_logs" class="sidebar-item flex items-center p-3 text-sm">
+                <i class="fas fa-file-lines w-6 text-emerald-500"></i> File Activity Logs
+            </a>
+        </nav>
+    </div>
+
+    <div class="p-6 border-t border-emerald-900/20 bg-[#081221]">
+        <div class="font-mono text-[10px] text-slate-600 uppercase">STATION: LAB_ASSIST_01</div>
+    </div>
+</aside>

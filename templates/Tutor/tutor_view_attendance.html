@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance History | AI LAB GUARD</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2.5rem;
+            min-width: 0;
+        }
+
+        .glass-card {
+            background: white;
+            border-radius: 1.5rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Table Specific Fixes */
+        .custom-table thead th {
+            background: #f8fafc !important;
+            color: #64748b !important;
+            font-size: 10px !important;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 1.25rem 1rem !important;
+            border-bottom: 2px solid #f1f5f9 !important;
+        }
+
+        .custom-table tbody td {
+            padding: 1.25rem 1rem !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+            font-size: 13px;
+            color: #475569;
+            vertical-align: middle;
+        }
+
+        .status-badge-present {
+            background: #ecfdf5;
+            color: #059669;
+            border: 1px solid #d1fae5;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 10px;
+        }
+
+        .status-badge-absent {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fee2e2;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 10px;
+        }
+
+        .dataTables_filter input {
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            padding: 8px 16px !important;
+            outline: none !important;
+            width: 250px !important;
+            background: white !important;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .paginate_button.current {
+            background: #10b981 !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 10px !important;
+        }
+    </style>
+</head>
+
+<body id="Main_Layout_Wrapper_ID">
+
+  <aside class="shrink-0">
+    {% include 'Tutor/sidebar.html' %}
+  </aside>
+
+  <main id="Content_Area_ID" class="content-area">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+          <div>
+              <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Attendance <span class="text-emerald-600">Log</span></h2>
+              <p class="text-slate-500 text-[10px] mt-1 uppercase tracking-[0.2em] font-bold">Academic Registry // Performance Tracking</p>
+          </div>
+          <div class="flex items-center gap-3">
+              <button onclick="history.back()" class="bg-white border border-slate-200 text-slate-600 px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:bg-slate-50 transition-all text-xs shadow-sm">
+                  <i class="fas fa-arrow-left"></i> BACK
+              </button>
+              <button onclick="window.location.reload()" class="bg-white border border-slate-200 text-slate-600 px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:border-emerald-500 hover:text-emerald-600 transition-all text-xs shadow-sm">
+                  <i class="fas fa-sync-alt"></i> REFRESH
+              </button>
+          </div>
+      </div>
+
+      <div class="glass-card p-6">
+          <div class="table-responsive overflow-hidden">
+              <table id="attendanceTable" class="table custom-table w-full text-left">
+                <thead>
+                  <tr>
+                    <th style="width: 5%">#</th>
+                    <th style="width: 30%">Student Identity</th>
+                    <th style="width: 25%">Subject & Course</th>
+                    <th style="width: 20%">Date & Time</th>
+                    <th style="width: 20%" class="text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for i in attendance_data %}
+                  <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="font-mono text-slate-300">#{{ forloop.counter }}</td>
+                    <td>
+                      <div class="flex items-center gap-3">
+                          <div class="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 font-bold text-xs border border-emerald-100 uppercase">
+                              {{ i.STUDENT.name|slice:":1" }}
+                          </div>
+                          <div>
+                              <span class="font-bold text-slate-800 block text-sm">{{ i.STUDENT.name }}</span>
+                              <span class="text-[10px] text-slate-400 font-mono">ID: STU-{{ i.STUDENT.id }}</span>
+                          </div>
+                      </div>
+                    </td>
+                    <td>
+  <div class="flex flex-col gap-0.5">
+      <span class="font-bold text-slate-700 text-xs">{{ i.SUBJECT.subject }}</span>
+      <span class="text-[10px] text-emerald-600 font-bold uppercase tracking-tight">
+          {{ i.COURSE.course_name }}
+      </span>
+  </div>
+</td>
+                    <td class="text-xs text-slate-600 font-medium">
+                        <div class="flex flex-col">
+                            <span><i class="far fa-calendar-alt text-emerald-500 mr-1.5"></i>{{ i.date }}</span>
+                            <span class="text-[10px] text-slate-400 mt-1"><i class="far fa-clock mr-1.5"></i>{{ i.time }}</span>
+                        </div>
+                    </td>
+                    <td class="text-center">
+                      {% if i.Status == "Present" or i.Status == "PRESENT" %}
+                        <span class="status-badge-present"><i class="fas fa-check-circle mr-1"></i> PRESENT</span>
+                      {% else %}
+                        <span class="status-badge-absent"><i class="fas fa-times-circle mr-1"></i> ABSENT</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% empty %}
+                  {% endfor %}
+                </tbody>
+              </table>
+          </div>
+      </div>
+
+      <div class="mt-6 flex justify-between items-center px-4">
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest font-mono">Total Log: {{ attendance_data|length }} Records</p>
+          <div class="flex items-center gap-2 text-emerald-500">
+              <div class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Database Secure</span>
+          </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+      // DataTable initialize ചെയുന്നതിന് മുൻപ് പഴയവ ഉണ്ടെങ്കിൽ നശിപ്പിക്കുന്നു (Error ഒഴിവാക്കാൻ)
+      if ($.fn.DataTable.isDataTable('#attendanceTable')) {
+        $('#attendanceTable').DataTable().destroy();
+      }
+
+      $('#attendanceTable').DataTable({
+        "pageLength": 10,
+        "ordering": true,
+        "autoWidth": false,
+        "language": {
+            "search": "",
+            "searchPlaceholder": "Search Log Identity...",
+            "emptyTable": "No attendance records available",
+            "paginate": {
+                "previous": "<i class='fas fa-chevron-left'></i>",
+                "next": "<i class='fas fa-chevron-right'></i>"
+            }
+        },
+        "dom": '<"flex justify-between items-center mb-6"f>rt<"flex justify-between items-center mt-6"ip>'
+      });
+    });
+  </script>
+</body>
+</html>

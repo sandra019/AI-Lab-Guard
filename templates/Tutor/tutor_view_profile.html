@@ -1,0 +1,251 @@
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>view profile</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">My profile</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#        <thead>#}
+{#      <tr>#}
+{#        <tr>#}
+{#          <td>Name</td>#}
+{#            <td>{{ data.name }}</td>#}
+{#        </tr>#}
+{#        <tr>#}
+{#            <td>Phone_no</td>#}
+{#            <td>{{ data.phone }}</td>#}
+{#      </tr>#}
+{#        <tr>#}
+{#            <td>Email</td>#}
+{#            <td>{{ data.email }}</td>#}
+{#            </tr>#}
+{#        <tr>#}
+{#            <td>Dob</td>#}
+{#            <td>{{ data.dob }}</td>#}
+{#            </tr>#}
+{#        <tr>#}
+{#          <td>Gender</td>#}
+{#            <td>{{ data.gender }}</td>#}
+{#            </tr>#}
+{#       <tr>#}
+{#          <td>Department</td>#}
+{#            <td>{{ data.DEPARTMENT.dept_name }}</td>#}
+{#            </tr>#}
+{#       <tr>#}
+{#          <td>Place</td>#}
+{#             <td>{{ data.place }}</td>#}
+{#            </tr>#}
+{#        <tr>#}
+{#          <td>City</td>#}
+{#             <td>{{ data.city }}</td>#}
+{#            </tr>#}
+{#        <tr>#}
+{#          <td>State</td>#}
+{#             <td>{{ data.state }}</td>#}
+{#            </tr>#}
+{#        <tr>#}
+{#          <td>Pin</td>#}
+{#            <td>{{ data.pin }}</td>#}
+{#            </tr>#}
+{#        <tr>#}
+{#            <td>Photo</td>#}
+{#            <td><img src="{{ data.photo }}" class="img-thumbnail" width="50" height="50"></td>#}
+{#            </tr>#}
+{#        <tr>#}
+{#            <td>Edit</td>#}
+{#            <td><a href="/myapp/tutor_edit_profile_get/{{ data.id }}" class="btn btn-primary">Edit</a></td>#}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#        <!-- Sample Data Row -->#}
+{##}
+{#        <!-- Add more rows dynamically from backend -->#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{##}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | AI Lab Guard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #020617; /* Slate Black for better contrast */
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-glass {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .data-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #10b981;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+            display: block;
+            opacity: 0.8;
+        }
+
+        .data-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #f8fafc;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .profile-hex {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            background: #0f172a;
+            border: 2px solid #10b981;
+        }
+
+        .section-tag {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .edit-btn {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .edit-btn:hover {
+            background: #10b981;
+            color: white;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-3xl w-full animate__animated animate__fadeIn">
+        <div class="mb-6 flex justify-between items-center px-4">
+            <a href="/myapp/tutor_home" class="text-slate-500 hover:text-emerald-400 text-[11px] font-bold uppercase tracking-widest transition-colors flex items-center gap-2">
+                <i class="fas fa-arrow-left text-[10px]"></i> Return to Dashboard
+            </a>
+            <span class="text-slate-800 font-mono text-[10px]">VER: 3.2.0</span>
+        </div>
+
+        <div class="profile-glass rounded-[2rem] overflow-hidden border border-white/5">
+            <div class="bg-gradient-to-r from-emerald-950/30 to-slate-900/30 p-8 border-b border-white/5 relative">
+                <div class="flex items-center gap-6">
+                    <div class="w-24 h-24 profile-hex overflow-hidden relative shadow-lg">
+                        <img src="{{ data.photo }}" alt="Tutor" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-emerald-500/10"></div>
+                    </div>
+                    <div>
+                        <div class="section-tag mb-2">{{ data.DEPARTMENT.dept_name }}</div>
+                        <h1 class="text-2xl font-bold tracking-tight text-white">{{ data.name }}</h1>
+                        <p class="text-slate-500 font-mono text-[10px] uppercase tracking-[0.2em] mt-1">Certified Faculty Associate</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8 space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+
+                    <div class="space-y-1">
+                        <label class="data-label">Official Email</label>
+                        <p class="data-value">{{ data.email }}</p>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="data-label">Contact Link</label>
+                        <p class="data-value font-mono text-emerald-400">{{ data.phone }}</p>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="data-label">Birth Date</label>
+                        <p class="data-value">{{ data.dob }}</p>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="data-label">Gender Identity</label>
+                        <p class="data-value uppercase tracking-widest text-xs">{{ data.gender }}</p>
+                    </div>
+
+                    <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4 bg-emerald-950/10 p-5 rounded-2xl border border-emerald-500/5 mt-2">
+                        <div>
+                            <label class="data-label !text-[8px] !mb-1 opacity-60">City/Place</label>
+                            <p class="text-sm font-semibold text-slate-300">{{ data.city }}, {{ data.place }}</p>
+                        </div>
+                        <div>
+                            <label class="data-label !text-[8px] !mb-1 opacity-60">State Region</label>
+                            <p class="text-sm font-semibold text-slate-300">{{ data.state }}</p>
+                        </div>
+                        <div>
+                            <label class="data-label !text-[8px] !mb-1 opacity-60">Pincode</label>
+                            <p class="text-sm font-mono text-emerald-500">{{ data.pin }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6 pt-6 border-t border-white/5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                        <p class="text-[9px] text-slate-500 font-bold uppercase tracking-widest">
+                            Personnel File Secured
+                        </p>
+                    </div>
+
+                    <a href="/myapp/tutor_edit_profile_get/{{ data.id }}" class="edit-btn w-full md:w-auto px-8 py-3.5 rounded-xl font-black text-[10px] uppercase tracking-widest text-emerald-400 flex items-center justify-center gap-2 transition-all active:scale-95">
+                        <i class="fas fa-user-pen"></i>
+                        Update Profile File
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center mt-8 text-slate-800 text-[9px] font-bold uppercase tracking-[0.4em]">
+            Faculty Identification Module // AI LAB GUARD
+        </p>
+    </div>
+
+</body>
+</html>

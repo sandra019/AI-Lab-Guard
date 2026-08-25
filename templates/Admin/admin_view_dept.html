@@ -1,0 +1,260 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>view departments</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">Departments</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#            <th>#</th>#}
+{#          <th>Dept_name</th>#}
+{#            <th> </th>#}
+{#            <th> </th>#}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#        <!-- Sample Data Row -->#}
+{#       {% for i in data %}#}
+{#        <tr>#}
+{#        <td>{{ forloop.counter }}</td>#}
+{#          <td>{{ i.dept_name }}</td>#}
+{#            <td><a href="/myapp/admin_edit_dept_get/{{ i.id }}/" class="btn btn-primary">Edit</a></td>#}
+{##}
+{#        <td><a href="/myapp/admin_delete_dept_get/{{ i.id }}/" class="btn btn-danger">Delete</a></td>#}
+{##}
+{##}
+{#        </tr>#}
+{#        {% endfor %}#}
+{#        <!-- Add more rows dynamically from backend -->#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{##}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Departments | System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+        background: #f8fafc;
+        color: #1e293b;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        margin: 0;
+    }
+
+    /* Sidebar Layout Fixes */
+    .main-wrapper {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    aside {
+        min-width: 288px; /* w-72 */
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+
+    .content-area {
+        flex: 1;
+        padding: 2.5rem;
+        overflow-y: auto;
+    }
+
+    /* Sidebar Items & Active State Highlight */
+    .sidebar-item {
+        color: #94a3b8;
+        transition: all 0.3s ease;
+        border-radius: 12px;
+        margin: 0 1rem;
+        display: flex;
+        align-items: center;
+        padding: 0.75rem;
+        font-size: 0.875rem;
+        text-decoration: none !important;
+    }
+
+    .sidebar-item.active {
+        background: rgba(16, 185, 129, 0.15) !important;
+        color: #10b981 !important;
+        font-weight: 700;
+    }
+
+    .gradient-text {
+        background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* DataTable Filter Alignment */
+    .dataTables_wrapper .dataTables_filter { margin-bottom: 25px; float: left !important; text-align: left !important; }
+    .dataTables_wrapper .dataTables_filter input {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        padding: 10px 18px;
+        border-radius: 14px;
+        width: 320px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        outline: none !important;
+        font-size: 13px;
+    }
+    .dataTables_wrapper .dataTables_filter input:focus { border-color: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+
+    /* Table Tile Look */
+    table.dataTable.no-footer { border-bottom: none !important; }
+    #registrationTable { border: none !important; border-collapse: separate !important; border-spacing: 0 12px !important; width: 100% !important; }
+
+    #registrationTable thead th {
+        background: transparent;
+        color: #94a3b8;
+        text-transform: uppercase;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        border: none !important;
+        padding-bottom: 10px !important;
+    }
+
+    /* Card Rows */
+    .record-row td {
+        background: #ffffff;
+        border-top: 1px solid #e2e8f0 !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        padding: 1.25rem !important;
+        vertical-align: middle;
+    }
+
+    .card-left { border-radius: 18px 0 0 18px !important; border-left: 1px solid #e2e8f0 !important; }
+    .card-right { border-radius: 0 18px 18px 0 !important; border-right: 1px solid #e2e8f0 !important; }
+
+    /* Action Buttons */
+    .action-btn {
+        padding: 8px 16px; border-radius: 10px; font-weight: 700; font-size: 11px;
+        transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; text-decoration: none !important;
+    }
+    .edit-btn { background: #ecfdf5; color: #059669; border: 1px solid #d1fae5; }
+    .edit-btn:hover { background: #10b981; color: white; border-color: #10b981; }
+
+    .delete-btn { background: #fef2f2; color: #dc2626; border: 1px solid #fee2e2; }
+    .delete-btn:hover { background: #ef4444; color: white; border-color: #ef4444; }
+
+    /* Pagination */
+    .page-link { border-radius: 10px !important; margin: 0 3px; border: none !important; color: #64748b !important; font-size: 12px; }
+    .page-item.active .page-link { background-color: #10b981 !important; color: white !important; }
+  </style>
+</head>
+<body>
+
+  <div class="main-wrapper">
+    {% include 'Admin/admin_sidebar.html' %}
+
+    <div class="content-area">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">System <span class="text-emerald-600">Departments</span></h1>
+                    <p class="text-slate-400 text-sm font-medium mt-1">Manage institutional organizational units and registry groups.</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="/myapp/admin_home" class="border-2 border-slate-200 text-slate-600 px-6 py-3 rounded-2xl font-bold flex items-center gap-2 hover:bg-slate-50 transition-all no-underline text-sm">
+                        <i class="fas fa-arrow-left text-xs"></i> Back
+                    </a>
+
+                    <a href="/myapp/admin_add_dept_get" class="bg-slate-900 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-2xl transition-all flex items-center gap-2 shadow-lg no-underline text-sm">
+                        <i class="fas fa-plus text-xs"></i> New Department
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-transparent overflow-x-auto">
+                <table id="registrationTable" class="table">
+                    <thead>
+                        <tr>
+                            <th class="px-6" width="10%">Ref. #</th>
+                            <th class="px-6" width="60%">Department Name</th>
+                            <th class="px-6 text-right" width="30%">Operations</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr class="record-row shadow-sm">
+                            <td class="card-left">
+                                <span class="bg-slate-100 text-slate-500 font-mono text-[9px] px-3 py-1.5 rounded-full border border-slate-200">#0{{ forloop.counter }}</span>
+                            </td>
+
+                            <td class="align-middle">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 border border-emerald-100 text-xs">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <span class="text-slate-800 font-bold text-base tracking-tight">{{ i.dept_name }}</span>
+                                </div>
+                            </td>
+
+                            <td class="card-right text-right">
+                                <div class="flex justify-end gap-2">
+                                    <a href="/myapp/admin_edit_dept_get/{{ i.id }}/" class="action-btn edit-btn">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </a>
+                                    <a href="/myapp/admin_delete_dept_get/{{ i.id }}/" class="action-btn delete-btn" onclick="return confirm('Archive this department record?')">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('#registrationTable').DataTable({
+        "dom": '<"top"f>rt<"bottom"ip><"clear">',
+        "ordering": true,
+        "pageLength": 10,
+        "language": {
+            "search": "",
+            "searchPlaceholder": "Filter departments..."
+        },
+        "columnDefs": [
+            { "orderable": false, "targets": 2 }
+        ]
+      });
+    });
+  </script>
+</body>
+</html>

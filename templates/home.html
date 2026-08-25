@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI LAB GUARD | Secure Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --emerald: #10b981; --dark-bg: #020617; }
+        body {
+            background-color: var(--dark-bg);
+            color: #f8fafc;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow: hidden;
+        }
+
+        /* IDs: Animated_Background_ID */
+        .cyber-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(to right, #1e293b 1px, transparent 1px),
+                              linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .glow-sphere {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .scanning-line {
+            position: absolute;
+            width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--emerald), transparent);
+            top: 0;
+            animation: scan 4s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        .btn-glass {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--emerald);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-glass:hover {
+            background: var(--emerald);
+            color: #000;
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .status-dot {
+            width: 8px; height: 8px;
+            background: var(--emerald);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="h-screen flex items-center justify-center relative">
+
+    <div class="cyber-grid" id="Animated_Background_ID"></div>
+    <div class="glow-sphere"></div>
+    <div class="scanning-line"></div>
+
+    <div class="text-center z-10 px-4" id="Hero_Section_ID">
+        <div class="relative inline-block mb-8 animate__animated animate__zoomIn">
+            <div class="absolute inset-0 bg-emerald-500 blur-3xl opacity-20"></div>
+            <i class="fas fa-shield-halved text-8xl text-emerald-500 relative"></i>
+            <div class="absolute -top-2 -right-2">
+                <span class="status-dot"></span>
+            </div>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-bold tracking-tighter mb-4 animate__animated animate__fadeInUp">
+            AI LAB <span class="text-emerald-500 font-light">GUARD</span>
+        </h1>
+
+        <div class="flex items-center justify-center gap-4 mb-10 animate__animated animate__fadeInUp animate__delay-1s">
+            <span class="h-[1px] w-12 bg-emerald-500/30"></span>
+            <p class="text-emerald-500/80 text-sm md:text-lg font-medium tracking-[0.3em] uppercase">
+                Autonomous Surveillance v2.0
+            </p>
+            <span class="h-[1px] w-12 bg-emerald-500/30"></span>
+        </div>
+
+        <div class="animate__animated animate__fadeInUp animate__delay-1s">
+            <a href="/myapp/login_get/" id="Login_Action_ID"
+               class="btn-glass px-16 py-5 rounded-xl font-bold text-xl inline-flex items-center gap-4 group">
+                <i class="fas fa-fingerprint text-2xl group-hover:rotate-12 transition-transform"></i>
+                AUTHENTICATE
+            </a>
+        </div>
+
+        <div id="Status_Bar_ID" class="mt-20 flex justify-center gap-8 text-[10px] font-bold text-slate-500 tracking-widest uppercase animate__animated animate__fadeIn animate__delay-2s">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-circle text-[6px] text-emerald-500"></i> SYSTEM READY
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fas fa-circle text-[6px] text-emerald-500"></i> AI CORE ACTIVE
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fas fa-circle text-[6px] text-emerald-500"></i> ENCRYPTION ON
+            </div>
+        </div>
+    </div>
+
+    <div class="absolute top-10 left-10 w-20 h-20 border-t-2 border-l-2 border-emerald-500/30"></div>
+    <div class="absolute bottom-10 right-10 w-20 h-20 border-b-2 border-r-2 border-emerald-500/30"></div>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Allocated Labs | Student Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; color: #1e293b; min-height: 100vh; }
+        .glass-card { background: white; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px -10px rgba(0, 0, 0, 0.1); }
+        .custom-table thead th { background: #f8fafc; color: #059669; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; padding: 1.25rem; border-bottom: 2px solid #f1f5f9; text-align: left; }
+        .custom-table tbody td { padding: 1.25rem; border-bottom: 1px solid #f1f5f9; font-size: 15px; color: #475569; vertical-align: middle; }
+        .lab-icon-box { width: 42px; height: 42px; background: #ecfdf5; color: #10b981; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; border: 1px solid #d1fae5; }
+
+        /* DataTables Styling */
+        .dataTables_wrapper .dataTables_filter input { border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 6px 12px !important; outline: none; margin-left: 10px; }
+        .dataTables_wrapper .dataTables_paginate .paginate_button { padding: 0 !important; border: none !important; background: none !important; }
+        .page-link { color: #065f46 !important; border-radius: 8px !important; margin: 0 3px; border: 1px solid #e2e8f0 !important; padding: 8px 14px !important; font-size: 12px; font-weight: 600; }
+        .page-item.active .page-link { background-color: #10b981 !important; border-color: #10b981 !important; color: white !important; }
+    </style>
+</head>
+<body class="p-8">
+    <div class="max-w-4xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 animate__animated animate__fadeIn">
+            <div>
+                <nav class="flex mb-2">
+                    <ol class="flex items-center space-x-2 text-[10px] uppercase tracking-widest font-bold text-slate-400">
+                        <li>STUDENT PORTAL</li>
+                        <li><i class="fas fa-chevron-right text-[8px] mx-1 text-emerald-500"></i></li>
+                        <li class="text-emerald-600">MY ALLOCATIONS</li>
+                    </ol>
+                </nav>
+                <h1 class="text-3xl font-bold tracking-tight text-slate-900">My Allocated <span class="text-emerald-600">Labs</span></h1>
+            </div>
+            <a href="/myapp/student_home" class="bg-white border border-slate-200 px-5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-emerald-50 transition-all">
+                <i class="fas fa-arrow-left mr-1"></i> BACK
+            </a>
+        </div>
+
+        <div class="glass-card rounded-[2rem] overflow-hidden">
+            <div class="p-6">
+                <table id="registrationTable" class="table custom-table w-full display nowrap">
+                    <thead>
+                        <tr>
+                            <th>Serial</th>
+                            <th>Laboratory & System Details</th>
+                            <th class="text-center">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr>
+                            <td class="font-mono text-slate-300 font-semibold italic">#0{{ forloop.counter }}</td>
+                            <td>
+                                <div class="flex items-center gap-4">
+                                    <div class="lab-icon-box"><i class="fas fa-microscope"></i></div>
+                                    <div>
+                                        <span class="font-bold text-slate-800 text-lg uppercase">{{ i.LAB.name }}</span>
+                                        <p class="text-[10px] text-emerald-600 font-bold italic">Node: {{ i.SYSTEM.name }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-3 py-1.5 rounded-full border border-emerald-100">
+                                    <i class="fas fa-check-circle mr-1"></i> AUTHORIZED
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#registrationTable').DataTable({
+                "pageLength": 5,
+                "responsive": true,
+                "language": {
+                    "emptyTable": "No labs have been allocated to your profile yet.",
+                    "zeroRecords": "No matching records found",
+                    "search": "",
+                    "searchPlaceholder": "Filter my labs..."
+                },
+                "dom": '<"flex justify-between items-center mb-6"f>rt<"flex justify-between items-center mt-6"ip>'
+            });
+        });
+    </script>
+</body>
+</html>

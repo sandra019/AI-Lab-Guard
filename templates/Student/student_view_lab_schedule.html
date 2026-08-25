@@ -1,0 +1,101 @@
+{% load custom_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Lab Timetable | AI LAB GUARD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; }
+        .matrix-container { background: white; border-radius: 2rem; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); }
+        .dark-header { background: #0f172a; color: #94a3b8; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+        .day-label { background: #f8fafc; color: #1e293b; font-weight: 800; font-size: 11px; border-right: 1px solid #e2e8f0; }
+        .vibrant-card {
+            background: #ffffff; border: 1px solid #f1f5f9; border-left: 4px solid #10b981;
+            padding: 1rem; border-radius: 1rem; height: 100%; display: flex; flex-col; justify-content: space-between;
+            transition: transform 0.2s;
+        }
+        .vibrant-card:hover { transform: scale(1.02); background: #f0fdf4; }
+        .empty-slot { background: #fbfcfd; border: 1px dashed #e2e8f0; border-radius: 1rem; height: 100%; opacity: 0.5; }
+    </style>
+</head>
+<body class="p-6 md:p-10">
+
+    <div class="max-w-[100%] mx-auto">
+        <div class="flex justify-between items-center mb-10">
+            <div>
+                <h1 class="text-3xl font-black text-slate-900 tracking-tight">MY LAB <span class="text-emerald-500">SCHEDULE</span></h1>
+                <p class="text-slate-400 text-[10px] font-bold uppercase tracking-[0.3em]">
+                    {{ student.COURSE.course_name }} // Semester {{ student.sem }}
+                </p>
+            </div>
+            <a id="Back_Btn_ID" href="/myapp/student_home" class="px-6 py-3 rounded-2xl bg-white border border-slate-200 text-slate-600 font-bold text-sm hover:bg-slate-50 transition-all flex items-center gap-2 shadow-sm">
+                <i class="fas fa-arrow-left text-xs"></i> BACK
+            </a>
+        </div>
+
+        <div class="matrix-container" id="Student_Matrix_ID">
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="dark-header">
+                            <th class="p-5 w-24 text-center">Day</th>
+                            {% for slot in time_slots %}
+                                <th class="p-5 border-l border-slate-800/50 min-w-[200px]">{{ slot }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for day in days %}
+                        <tr class="border-b border-slate-100">
+                            <td id="Day_Col_ID" class="day-label text-center uppercase tracking-widest p-4">
+                                {{ day|slice:":3" }}
+                            </td>
+
+                            {% for slot in time_slots %}
+                                <td class="p-2 align-top h-36 relative">
+                                    {% with schedule=timetable|get_item:day|get_item:slot %}
+                                        {% if schedule %}
+                                            <div id="Slot_Card_ID" class="vibrant-card shadow-sm">
+                                                <div class="flex flex-col h-full">
+                                                    <div class="flex justify-between items-start mb-2">
+                                                        <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-[8px] font-black rounded uppercase">Session</span>
+                                                        <span class="text-[9px] font-bold text-slate-400"><i class="fas fa-flask mr-1"></i>{{ schedule.LAB.name }}</span>
+                                                    </div>
+
+                                                    <h3 id="Subject_Title_ID" class="text-[12px] font-black text-slate-800 uppercase leading-tight mb-auto">
+                                                        {{ schedule.SUBJECT.subject }}
+                                                    </h3>
+
+                                                    <div class="mt-4 flex items-center gap-2">
+                                                        <div class="w-6 h-6 bg-slate-100 rounded-full flex items-center justify-center text-[8px] font-bold text-slate-600 border border-slate-200">
+                                                            {{ schedule.TUTOR.name|slice:":1" }}
+                                                        </div>
+                                                        <div class="flex flex-col">
+                                                            <span class="text-[9px] font-extrabold text-slate-700 leading-none">Prof. {{ schedule.TUTOR.name }}</span>
+                                                            <span class="text-[8px] text-slate-400 font-bold uppercase mt-1">{{ schedule.year_label }}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        {% else %}
+                                            <div class="empty-slot flex items-center justify-center">
+                                                <span class="text-[8px] font-black text-slate-200 tracking-widest uppercase">No Lab</span>
+                                            </div>
+                                        {% endif %}
+                                    {% endwith %}
+                                </td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

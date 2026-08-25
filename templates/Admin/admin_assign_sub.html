@@ -1,0 +1,195 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Assign subject</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#  <div class="container">#}
+{#    <h2 class="mb-4">Assign subject</h2>#}
+{#    <form action="/myapp/admin_assign_sub_post" method="post">#}
+{##}
+{##}
+{#    <div class="row mb-3">#}
+{#        <label class="col-sm-4">Subject</label>#}
+{#            <div class="col-sm-8">#}
+{#                <select name="sub_name" id="sub_name" class="form-control" required>#}
+{#                    <option value="">---Select subject---</option>#}
+{#                    {% for i in data %}#}
+{#                        <option value="{{ i.id }}">{{ i.subject }}</option>#}
+{#                    {% endfor %}#}
+{#                </select>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#    <div class="row mb-3">#}
+{#        <label class="col-sm-4">Tutor</label>#}
+{#            <div class="col-sm-8">#}
+{#                <select name="nm" id="nm" class="form-control" required>#}
+{#                    <option value="">---Select Tutor---</option>#}
+{#                    {% for i in dat %}#}
+{#                        <option value="{{ i.id }}">{{ i.name }}</option>#}
+{#                    {% endfor %}#}
+{#                </select>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <button type="submit" class="btn btn-primary">Assign</button>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Subject | AI LAB GUARD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+        .form-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04);
+        }
+        .input-field {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            color: #334155 !important;
+            transition: all 0.2s ease;
+        }
+        .input-field:focus {
+            border-color: #10b981 !important;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.08) !important;
+        }
+        .btn-primary {
+            background: #0f172a;
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-primary:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+        .label-style {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+        select.input-field {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.1em 1.1em;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6 relative">
+
+    <div class="absolute top-10 left-10">
+        <a href="/myapp/admin_home" class="bg-white border border-slate-200 text-slate-600 px-5 py-2.5 rounded-2xl font-bold flex items-center gap-2 hover:border-emerald-500 hover:text-emerald-600 transition-all no-underline text-sm shadow-sm">
+            <i class="fas fa-arrow-left text-xs"></i> Back
+        </a>
+    </div>
+
+    <div class="w-full max-w-lg animate__animated animate__fadeIn">
+
+        <div class="mb-8 text-center">
+            <div class="inline-flex items-center justify-center w-14 h-14 bg-emerald-50 rounded-2xl mb-4 text-emerald-600">
+                <i class="fas fa-link text-xl"></i>
+            </div>
+            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Allocate <span class="text-emerald-600">Faculty</span></h1>
+            <p class="text-slate-400 text-sm mt-1 font-medium">Connect subjects to their respective tutors</p>
+        </div>
+
+        <div class="form-card rounded-[2.5rem] p-8 md:p-10">
+            <div class="space-y-6">
+                <form method="get" id="filterForm">
+                    <label class="label-style">Step 1: Choose Course</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-300">
+                            <i class="fas fa-graduation-cap text-sm"></i>
+                        </span>
+                        <select name="course_id" onchange="this.form.submit()" class="input-field w-full pl-11 pr-10 py-4 rounded-2xl text-sm font-medium cursor-pointer shadow-sm">
+                            <option value="">Select a course</option>
+                            {% for i in courses %}
+                                <option value="{{ i.id }}" {% if i.id|stringformat:"s" == selected_course %}selected{% endif %}>{{ i.course_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </form>
+
+                <form action="/myapp/admin_assign_sub_post" method="post" class="space-y-6">
+                    {% csrf_token %}
+                    <input type="hidden" name="course_id" value="{{ selected_course }}">
+
+                    <div>
+                        <label class="label-style">Step 2: Select Subject</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-300">
+                                <i class="fas fa-book-open text-sm"></i>
+                            </span>
+                            <select name="sub_name" class="input-field w-full pl-11 pr-10 py-4 rounded-2xl text-sm font-medium cursor-pointer shadow-sm" required>
+                                <option value="">Choose a subject</option>
+                                {% for i in data %}
+                                    <option value="{{ i.id }}">{{ i.subject }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="label-style">Step 3: Assign Tutor</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-300">
+                                <i class="fas fa-chalkboard-teacher text-sm"></i>
+                            </span>
+                            <select name="nm" class="input-field w-full pl-11 pr-10 py-4 rounded-2xl text-sm font-medium cursor-pointer shadow-sm" required>
+                                <option value="">Choose a tutor</option>
+                                {% for i in dat %}
+                                    <option value="{{ i.id }}">{{ i.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="btn-primary w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-3 h-14 uppercase tracking-widest text-[11px]">
+                            <i class="fas fa-check-circle"></i>
+                            Finalize Allocation
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <p class="text-center mt-10 text-slate-300 text-[10px] font-bold uppercase tracking-[0.2em]">
+            Secure Registry Update // AI LAB GUARD v2.0
+        </p>
+    </div>
+
+</body>
+</html>

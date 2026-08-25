@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI LAB GUARD | Secure Authentication</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root { --emerald: #10b981; --dark-navy: #020617; }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--dark-navy);
+            background-image: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%);
+            color: #f8fafc;
+            overflow: hidden;
+        }
+
+        /* IDs: Auth_Card_ID */
+        .auth-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(16, 185, 129, 0.05);
+        }
+
+        .input-glow {
+            background: rgba(2, 6, 23, 0.9) !important; /* Kooduthal dark akki */
+            border: 1px solid rgba(16, 185, 129, 0.2) !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .input-glow:focus {
+            border-color: var(--emerald) !important;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+            transform: scale(1.01);
+        }
+
+        /* Icon layer fix */
+        .icon-layer {
+            position: absolute;
+            z-index: 50; /* Icon eppozhum mumpil varan */
+            pointer-events: none;
+        }
+
+        .scan-bar {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--emerald), transparent);
+            box-shadow: 0 0 10px var(--emerald);
+            animation: scanMove 4s infinite linear;
+            z-index: 10;
+        }
+
+        @keyframes scanMove {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .cyber-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(#1e293b 1px, transparent 1px),
+                              linear-gradient(90deg, #1e293b 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            opacity: 0.1;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body id="Main_Auth_Body_ID" class="h-screen flex items-center justify-center p-6 relative">
+
+    <div class="cyber-grid"></div>
+
+    <div class="w-full max-w-md animate__animated animate__fadeIn">
+
+        <div id="Terminal_Header_ID" class="text-center mb-8">
+            <div class="relative inline-block mb-4">
+                <div class="absolute inset-0 bg-emerald-500 blur-2xl opacity-20"></div>
+                <div class="w-20 h-20 rounded-2xl border-2 border-emerald-500/30 flex items-center justify-center bg-emerald-500/5 relative">
+                    <i class="fas fa-fingerprint text-4xl text-emerald-500 animate-pulse"></i>
+                </div>
+            </div>
+            <h1 class="text-3xl font-bold tracking-tighter uppercase">Access <span class="text-emerald-500">Terminal</span></h1>
+            <p class="text-slate-500 text-[10px] mt-2 font-bold tracking-[0.4em] uppercase">Security Level: Class-A Restricted</p>
+        </div>
+
+        <div id="Auth_Card_ID" class="auth-card rounded-[2rem] p-8 md:p-10 relative overflow-hidden">
+            <div class="scan-bar"></div>
+
+            <form action="/myapp/login_post/" method="post" class="space-y-6 relative z-20">
+                {% csrf_token %}
+                <div id="Input_Group_ID" class="space-y-4">
+
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-emerald-500 uppercase tracking-widest ml-1">Terminal ID</label>
+                        <div class="relative group">
+                            <span class="icon-layer inset-y-0 left-0 pl-4 flex items-center text-slate-400 group-focus-within:text-emerald-500 transition-colors">
+                                <i class="fas fa-id-badge"></i>
+                            </span>
+                            <input id="Uname_Input_ID" type="text" name="uname" required
+                                   class="input-glow w-full pl-12 pr-4 py-4 rounded-xl text-sm font-medium text-white placeholder-slate-600 outline-none relative z-10"
+                                   placeholder="Enter Identity">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-emerald-500 uppercase tracking-widest ml-1">Secure Token</label>
+                        <div class="relative group">
+                            <span class="icon-layer inset-y-0 left-0 pl-4 flex items-center text-slate-400 group-focus-within:text-emerald-500 transition-colors">
+                                <i class="fas fa-shield-halved"></i>
+                            </span>
+                            <input id="Password_Input_ID" type="password" name="paswd" required
+                                   class="input-glow w-full pl-12 pr-4 py-4 rounded-xl text-sm font-medium text-white placeholder-slate-600 outline-none relative z-10"
+                                   placeholder="••••••••">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="Submit_Button_ID" type="submit"
+                        class="w-full bg-emerald-600 hover:bg-emerald-500 py-4 rounded-xl font-bold text-white tracking-widest text-xs flex items-center justify-center gap-3 shadow-lg shadow-emerald-900/20 transition-all active:scale-95 group">
+                    INITIATE AUTHENTICATION
+                    <i class="fas fa-arrow-right-long group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </form>
+
+            <div id="Card_Footer_ID" class="mt-10 flex justify-between items-center text-[10px] font-bold tracking-widest uppercase">
+                <a href="#" class="text-slate-600 hover:text-emerald-400 transition-colors">Protocol Help</a>
+                <span class="text-slate-700">|</span>
+                <span class="text-emerald-500/40">AI-GUARD v2.0</span>
+            </div>
+        </div>
+
+        <div id="System_Meta_ID" class="mt-8 text-center space-y-4">
+            <div class="flex items-center justify-center gap-2 opacity-30">
+                <span class="w-1 h-1 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" style="animation-delay: 0.2s"></span>
+                <span class="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" style="animation-delay: 0.4s"></span>
+            </div>
+            <p class="text-[9px] text-slate-600 uppercase tracking-[0.3em]">
+                System hardware: <span class="text-slate-400">Node_01_Surveillance</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="absolute top-10 left-10 w-32 h-[1px] bg-emerald-500/20"></div>
+    <div class="absolute top-10 left-10 w-[1px] h-32 bg-emerald-500/20"></div>
+    <div class="absolute bottom-10 right-10 w-32 h-[1px] bg-emerald-500/20"></div>
+    <div class="absolute bottom-10 right-10 w-[1px] h-32 bg-emerald-500/20"></div>
+
+</body>
+</html>

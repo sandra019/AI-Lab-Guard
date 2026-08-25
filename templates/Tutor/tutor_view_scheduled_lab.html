@@ -1,0 +1,258 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>view schedule</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">Lab schedule</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>#</th>#}
+{#          <th>Day</th>#}
+{#          <th>From hour</th>#}
+{#          <th>To hour</th>#}
+{#          <th>Subject</th>#}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#        <!-- Sample Data Row -->#}
+{#        {% for i in data %}#}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#          <td>{{ i.day }}</td>#}
+{#          <td>{{ i.from_hour }}</td>#}
+{#          <td>{{ i.to_hour }}</td>#}
+{#          <td>{{ i.SUBJECT.subject }}</td>#}
+{#        </tr>#}
+{#        {% endfor %}#}
+{#        <!-- Add more rows dynamically from backend -->#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{##}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+
+{% load custom_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Matrix | AI LAB GUARD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Essential Layout to Remove Gaps */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f8fafc;
+            margin: 0;
+            display: flex; /* Sidebar-um content-um side-by-side varan */
+            min-height: 100vh;
+        }
+
+        /* IDs: Main_Wrapper_ID */
+        .main-content {
+            flex: 1; /* Bakki ulla space muzhuvanum edukkan */
+            display: flex;
+            flex-direction: column;
+            min-width: 0; /* Overflow thadayan */
+        }
+
+        .matrix-bg {
+            background: white;
+            border-radius: 2rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .dark-header {
+            background: #0f172a;
+            color: #94a3b8;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .vibrant-card {
+            background: #ffffff;
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+        }
+
+        .vibrant-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -5px rgba(16, 185, 129, 0.1);
+        }
+
+        .my-class-border { border-left: 4px solid #10b981 !important; background: #f0fdf4; }
+        .other-class-border { border-left: 4px solid #e2e8f0 !important; opacity: 0.85; }
+
+        .day-label {
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 800;
+            font-size: 11px;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .empty-slot {
+            opacity: 0.3;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.2em 1.2em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="shrink-0">
+        {% include 'Tutor/sidebar.html' %}
+    </div>
+
+    <div id="Main_Wrapper_ID" class="main-content">
+        <div class="p-6 md:p-10 w-full">
+
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-10 gap-6">
+                <div>
+                    <h1 class="text-4xl font-black text-slate-900 tracking-tighter">
+                        TIME<span class="text-emerald-500">TABLE</span>
+                    </h1>
+                    <p class="text-slate-400 text-[10px] font-bold uppercase tracking-[0.4em] mt-1">Schedules under your course</p>
+                </div>
+
+                <div id="Filter_Bar_ID" class="flex flex-wrap items-center gap-3 bg-white p-2.5 rounded-[1.5rem] border border-slate-200 shadow-sm">
+
+                    <select onchange="applyFilters()" id="Subject_Filter_ID" class="bg-slate-50 border-none text-slate-600 text-xs font-bold px-5 py-2.5 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none min-w-[180px]">
+                        <option value="">All Subjects</option>
+                        {% for s in subjects %}
+                        <option value="{{ s.id }}" {% if s.id|slugify == sel_subject %}selected{% endif %}>{{ s.subject }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <select onchange="applyFilters()" id="Year_Filter_ID" class="bg-slate-50 border-none text-slate-600 text-xs font-bold px-5 py-2.5 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <option value="">All Years</option>
+                        <option value="1" {% if sel_year == '1' %}selected{% endif %}>1st Year</option>
+                        <option value="2" {% if sel_year == '2' %}selected{% endif %}>2nd Year</option>
+                        <option value="3" {% if sel_year == '3' %}selected{% endif %}>3rd Year</option>
+                        <option value="4" {% if sel_year == '4' %}selected{% endif %}>Final Year</option>
+                    </select>
+
+                    <div class="h-8 w-[1px] bg-slate-200 mx-1"></div>
+
+                    <a id="Back_Button_ID" href="/myapp/tutor_home" class="px-6 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 text-[11px] font-black hover:bg-slate-50 transition-all flex items-center gap-2">
+                        <i class="fas fa-arrow-left text-[10px]"></i> BACK
+                    </a>
+                </div>
+            </div>
+
+            <div class="matrix-bg" id="Grid_Matrix_ID">
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr class="dark-header">
+                                <th class="p-6 w-24 text-center border-b border-slate-800/20">Day</th>
+                                {% for slot in time_slots %}
+                                    <th class="p-6 border-l border-slate-800/10 min-w-[220px] text-center">{{ slot }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for day in days %}
+                            <tr class="border-b border-slate-100">
+                                <td class="day-label text-center uppercase tracking-[0.2em] p-4 text-[10px]">
+                                    {{ day|slice:":3" }}
+                                </td>
+
+                                {% for slot in time_slots %}
+                                    <td class="p-2.5 align-top h-44 relative">
+                                        {% with schedule=timetable|get_item:day|get_item:slot %}
+                                            {% if schedule %}
+                                                <div class="vibrant-card p-4 rounded-[1.25rem] flex flex-col justify-between shadow-sm {% if schedule.is_mine %}my-class-border{% else %}other-class-border{% endif %}">
+                                                    <div>
+                                                        <div class="flex justify-between items-start mb-3">
+                                                            {% if schedule.is_mine %}
+                                                                <span class="px-2 py-0.5 bg-emerald-600 text-white text-[8px] font-black rounded uppercase">My Class</span>
+                                                            {% else %}
+                                                                <span class="px-2 py-0.5 bg-slate-100 text-slate-500 text-[8px] font-black rounded uppercase tracking-tighter">Peer</span>
+                                                            {% endif %}
+                                                            <span class="text-[9px] font-bold text-slate-400 uppercase">
+                                                                <i class="fas fa-flask mr-1"></i>{{ schedule.LAB.name }}
+                                                            </span>
+                                                        </div>
+
+                                                        <h3 class="text-[13px] font-black text-slate-800 leading-tight uppercase mb-1">
+                                                            {{ schedule.SUBJECT.subject }}
+                                                        </h3>
+                                                        <p class="text-[10px] font-bold text-slate-500">
+                                                            {{ schedule.COURSE.course_name }}
+                                                        </p>
+                                                    </div>
+
+                                                    <div class="mt-4 pt-3 border-t border-slate-50 flex justify-between items-center">
+                                                        <div class="flex items-center gap-2">
+                                                            <div class="w-6 h-6 bg-slate-100 rounded-full flex items-center justify-center text-[9px] font-extrabold text-slate-500 border border-slate-200">
+                                                                {{ schedule.TUTOR.name|slice:":1" }}
+                                                            </div>
+                                                            <span class="text-[10px] font-black text-slate-700">Prof. {{ schedule.TUTOR.name }}</span>
+                                                        </div>
+                                                        <span class="text-[9px] font-black text-slate-400 bg-slate-50 px-2 py-0.5 rounded">
+                                                            {{ schedule.year_label }}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            {% else %}
+                                                <div class="empty-slot h-full w-full rounded-[1.25rem] flex items-center justify-center">
+                                                    <span class="text-[9px] font-black text-slate-200 tracking-[0.4em] uppercase italic">Free</span>
+                                                </div>
+                                            {% endif %}
+                                        {% endwith %}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script id="Filter_Action_ID">
+        function applyFilters() {
+            const subjectId = document.getElementById('Subject_Filter_ID').value;
+            const year = document.getElementById('Year_Filter_ID').value;
+            window.location.href = `?subject_id=${subjectId}&year=${year}`;
+        }
+    </script>
+
+</body>
+</html>

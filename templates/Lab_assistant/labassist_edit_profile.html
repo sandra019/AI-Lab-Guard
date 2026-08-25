@@ -1,0 +1,272 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Edit profile</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#  <div class="container">#}
+{#    <h2 class="mb-4">Edit profile</h2>#}
+{#    <form action="/myapp/labassist_edit_profile_post" method="post" enctype="multipart/form-data">#}
+{#      <input type="hidden" name="id" value="{{ data.id }}">#}
+{#        <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">Full Name</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" value="{{ data.name }}" name="fname" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#        <div class="row mb-3">#}
+{#        <label for="phone" class="col-sm-4 ">Phone Number</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="tel" pattern="[0-9]{10}" class="form-control" value="{{ data.phone }}" name="phone" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#        <div class="row mb-3">#}
+{#        <label for="email" class="col-sm-4 ">Email address</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="email" class="form-control" value="{{ data.email }}" name="email" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#         <div class="row mb-3">#}
+{#        <label for="dob" class="col-sm-4 ">Date of Birth</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="date" class="form-control" value="{{ data.dob }}"  name="dob" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label class="col-sm-4 ">Gender</label>#}
+{#        <div class="col-sm-8">#}
+{#          <div class="form-check form-check-inline">#}
+{#            <input class="form-check-input" type="radio" name="gender" value="{{ data.gender}}" required>#}
+{#            <label class="form-check-label" for="male">Male</label>#}
+{#          </div>#}
+{#          <div class="form-check form-check-inline">#}
+{#            <input class="form-check-input" type="radio" name="gender" value="{{ data.gender}}" required>#}
+{#            <label class="form-check-label" for="female">Female</label>#}
+{#          </div>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="city" class="col-sm-4 ">City</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" value="{{ data.city}}" name="city" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#       <div class="row mb-3">#}
+{#        <label for="state" class="col-sm-4 ">State</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" value="{{ data.state}}" name="state"required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="pincode" class="col-sm-4 ">Pincode</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" pattern="[0-9]{6}" class="form-control" name="pincode" value="{{ data.pin}}" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="photo" class="col-sm-4 ">Upload Photo</label>#}
+{#        <div class="col-sm-8">#}
+{#            <img src="{{ data.photo }}" name="img" height="50" weight="50" alt="">#}
+{#          <input type="file" class="form-control" value="{{ data.photo}}" name="img" accept="image/*">#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <button type="submit" class="btn btn-primary">Submit</button>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modify Identity | AI Lab Guard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #020617;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-field {
+            background: rgba(15, 23, 42, 0.6) !important;
+            border: 1px solid rgba(255, 255, 255, 0.05) !important;
+            color: #f8fafc !important;
+            transition: all 0.2s ease;
+        }
+
+        .input-field:focus {
+            border-color: #10b981 !important;
+            background: rgba(16, 185, 129, 0.05) !important;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .profile-hex {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            background: #0f172a;
+            border: 2px solid #10b981;
+        }
+
+        .data-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #94a3b8;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .section-tag {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        ::-webkit-calendar-picker-indicator {
+            filter: invert(1) brightness(0.8);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-3xl w-full animate__animated animate__fadeIn">
+        <div class="mb-6 flex justify-between items-center px-4">
+            <a href="/myapp/labassist_view_profile" class="text-slate-500 hover:text-emerald-400 text-[11px] font-bold uppercase tracking-widest transition-colors flex items-center gap-2">
+                <i class="fas fa-arrow-left text-[10px]"></i> Cancel Modification
+            </a>
+            <span class="text-slate-700 font-mono text-[10px]">VER: 2.0.4</span>
+        </div>
+
+        <div class="glass-card rounded-[2rem] overflow-hidden border border-white/5">
+            <form action="/myapp/labassist_edit_profile_post" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="id" value="{{ data.id }}">
+
+                <div class="bg-gradient-to-r from-emerald-950/30 to-slate-900/30 p-8 border-b border-white/5 relative">
+                    <div class="flex items-center gap-6">
+                        <div class="w-20 h-20 profile-hex overflow-hidden relative shadow-lg">
+                            <img src="{{ data.photo }}" alt="User" class="w-full h-full object-cover opacity-80">
+                            <div class="absolute inset-0 bg-emerald-500/10"></div>
+                        </div>
+                        <div>
+                            <div class="section-tag mb-2">Personnel Update</div>
+                            <h1 class="text-xl font-bold tracking-tight text-white">Modify Profile Identity</h1>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-8 space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <div>
+                            <label class="data-label">Full Legal Name</label>
+                            <input type="text" name="fname" value="{{ data.name }}" class="input-field w-full px-4 py-3 rounded-xl text-sm" required>
+                        </div>
+
+                        <div>
+                            <label class="data-label">Contact Primary</label>
+                            <input type="tel" pattern="[0-9]{10}" name="phone" value="{{ data.phone }}" class="input-field w-full px-4 py-3 rounded-xl text-sm font-mono text-emerald-400" required>
+                        </div>
+
+                        <div>
+                            <label class="data-label">Date of Birth</label>
+                            <input type="date" name="dob" value="{{ data.dob }}" class="input-field w-full px-4 py-3 rounded-xl text-sm" required>
+                        </div>
+
+                        <div>
+                            <label class="data-label">Gender Designation</label>
+                            <div class="flex gap-4 mt-2">
+                                <label class="flex-1 flex items-center justify-center gap-2 cursor-pointer bg-slate-900/40 p-3 rounded-xl border border-white/5 hover:border-emerald-500/40 transition-all">
+                                    <input type="radio" name="gender" value="Male" class="accent-emerald-500" {% if data.gender == 'Male' %}checked{% endif %}>
+                                    <span class="text-xs font-semibold">Male</span>
+                                </label>
+                                <label class="flex-1 flex items-center justify-center gap-2 cursor-pointer bg-slate-900/40 p-3 rounded-xl border border-white/5 hover:border-emerald-500/40 transition-all">
+                                    <input type="radio" name="gender" value="Female" class="accent-emerald-500" {% if data.gender == 'Female' %}checked{% endif %}>
+                                    <span class="text-xs font-semibold">Female</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="data-label">Identity Media (Photo)</label>
+                            <div class="flex items-center gap-4 bg-slate-900/40 p-3 rounded-xl border border-dashed border-white/10">
+                                <img src="{{ data.photo }}" class="w-10 h-10 rounded-lg object-cover border border-emerald-500/30" alt="">
+                                <input type="file" name="img" accept="image/*" class="text-[10px] file:bg-emerald-500/20 file:text-emerald-400 file:border-0 file:px-3 file:py-1 file:rounded-lg file:mr-3 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4 bg-emerald-950/10 p-5 rounded-2xl border border-emerald-500/5">
+                            <div>
+                                <label class="data-label !mb-1 !text-[8px]">Current City</label>
+                                <input type="text" name="city" value="{{ data.city }}" class="input-field w-full px-3 py-2 rounded-lg text-xs" required>
+                            </div>
+                            <div>
+                                <label class="data-label !mb-1 !text-[8px]">State Region</label>
+                                <input type="text" name="state" value="{{ data.state }}" class="input-field w-full px-3 py-2 rounded-lg text-xs" required>
+                            </div>
+                            <div>
+                                <label class="data-label !mb-1 !text-[8px]">Zip/Pincode</label>
+                                <input type="text" pattern="[0-9]{6}" name="pincode" value="{{ data.pin }}" class="input-field w-full px-3 py-2 rounded-lg text-xs font-mono" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6 pt-4">
+                        <p class="text-[9px] text-slate-500 italic max-w-xs text-center md:text-left">
+                            By saving, you authorize the central system to update your lab credentials across all linked terminals.
+                        </p>
+                        <button type="submit" class="w-full md:w-auto bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 px-10 py-4 rounded-xl font-black text-[11px] uppercase tracking-widest text-white shadow-lg shadow-emerald-900/20 transition-all active:scale-95 flex items-center justify-center gap-3">
+                            <i class="fas fa-check-circle"></i> Update Registry
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

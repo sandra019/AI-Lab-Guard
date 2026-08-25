@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subjects | Academic Registry</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: #f8fafc;
+        color: #1e293b;
+        min-height: 100vh;
+    }
+
+    .glass-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 20px -10px rgba(0, 0, 0, 0.1);
+        border-radius: 2rem;
+    }
+
+    .custom-table thead th {
+        background: #f8fafc;
+        color: #0f766e;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1.25rem;
+        border-bottom: 2px solid #f1f5f9;
+    }
+
+    .custom-table tbody td {
+        padding: 1.25rem;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 15px;
+        color: #475569;
+        vertical-align: middle;
+    }
+
+    .subject-icon-box {
+        width: 40px;
+        height: 40px;
+        background: #f0fdf4;
+        color: #10b981;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        border: 1px solid #dcfce7;
+    }
+
+    /* Blue theme for Tutors */
+    .tutor-icon-box {
+        width: 40px;
+        height: 40px;
+        background: #eff6ff;
+        color: #3b82f6;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        border: 1px solid #dbeafe;
+    }
+
+    /* DataTables Customization */
+    .dataTables_filter input {
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 10px !important;
+        padding: 6px 12px !important;
+        outline: none;
+        margin-left: 10px;
+    }
+
+    .dataTables_filter input:focus {
+        border-color: #10b981 !important;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+    }
+
+    .page-item.active .page-link {
+        background-color: #10b981;
+        border-color: #10b981;
+    }
+  </style>
+</head>
+<body class="p-4 p-md-5">
+
+  <div class="container-fluid max-w-6xl mx-auto">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 animate__animated animate__fadeIn">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-1">
+                    <li class="breadcrumb-item text-uppercase small fw-bold tracking-wider text-muted">Academic</li>
+                    <li class="breadcrumb-item active text-uppercase small fw-bold tracking-wider text-emerald" aria-current="page">Assignments</li>
+                </ol>
+            </nav>
+            <h2 class="fw-bold text-dark m-0"><span class="text-success">Subjects</span> & Tutors</h2>
+        </div>
+        <div class="mt-3 mt-md-0">
+            <a href="/myapp/student_home" class="btn btn-outline-secondary px-4 py-2 fw-bold small rounded-pill shadow-sm bg-white">
+                <i class="fas fa-arrow-left me-2"></i>BACK
+            </a>
+        </div>
+    </div>
+
+    <div class="glass-card p-4 p-md-5 animate__animated animate__fadeInUp">
+        <div class="table-responsive">
+            <table id="registrationTable" class="table custom-table w-full">
+              <thead>
+                <tr>
+                  <th style="width: 10%;">Serial</th>
+                  <th style="width: 45%;">Subject Identification</th>
+                  <th style="width: 45%;">Assigned Tutor</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for i in data %}
+                <tr>
+                  <td class="font-monospace text-muted fw-bold">#{{ forloop.counter }}</td>
+
+                  <td>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="subject-icon-box">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div>
+                            <span class="fw-bold text-dark d-block">{{ i.SUBJECT.subject }}</span>
+                            <span class="text-muted small text-uppercase tracking-tighter" style="font-size: 10px;">Curriculum Module</span>
+                        </div>
+                    </div>
+                  </td>
+
+                  <td>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="tutor-icon-box">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div>
+                            <span class="fw-bold text-dark d-block">{{ i.TUTOR.name }}</span>
+                            <span class="text-muted small text-uppercase tracking-tighter" style="font-size: 10px;">Faculty Lead</span>
+                        </div>
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex justify-content-between align-items-center px-3">
+        <p class="small text-muted mb-0 font-monospace">LOAD_COUNT: {{ data|length }} RECORDS</p>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge rounded-circle bg-success p-1 animate-pulse" style="width: 8px; height: 8px; display: inline-block;"></span>
+            <span class="small text-muted text-uppercase tracking-widest" style="font-size: 9px;">Database Synchronized</span>
+        </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('#registrationTable').DataTable({
+        "pageLength": 10,
+        "language": {
+            "search": "_INPUT_",
+            "searchPlaceholder": "Filter records..."
+        },
+        "dom": '<"d-flex justify-content-between mb-4"f>rt<"d-flex justify-content-between mt-4"ip>'
+      });
+    });
+  </script>
+</body>
+</html>
